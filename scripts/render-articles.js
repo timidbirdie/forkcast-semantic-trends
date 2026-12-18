@@ -76,7 +76,7 @@ function page(slug, en, ru) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${slug} · Forkcast</title>
-  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/site.css?v=20261218">
   <script>try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='ru'||q==='en')?q:localStorage.getItem('forkcast-lang');if(l==='ru')document.documentElement.lang='ru';if(q==='ru'||q==='en')localStorage.setItem('forkcast-lang',q)}catch(e){}</script>
 </head>
 <body>
@@ -100,7 +100,7 @@ function page(slug, en, ru) {
     <p><a href="why-this-one.html">1</a> · <a href="three-ways.html">2</a> · <a href="reasoning.html">3</a></p>
     <footer><span>Text: CC BY 4.0 · Anastasia, 2026</span></footer>
   </div>
-  <script src="../js/site.js"></script>
+  <script src="../js/site.js?v=20261218"></script>
 </body>
 </html>`;
 }

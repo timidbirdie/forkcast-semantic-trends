@@ -79,6 +79,16 @@ document.querySelectorAll('[data-set-lang]').forEach((button) => {
 
 paintStatic();
 
+const enlargeGraph = document.querySelector('#enlarge-graph');
+const graphDialog = document.querySelector('#graph-dialog');
+if (enlargeGraph && graphDialog) {
+  enlargeGraph.addEventListener('click', () => graphDialog.showModal());
+  document.querySelector('#close-graph').addEventListener('click', () => graphDialog.close());
+  graphDialog.addEventListener('click', (event) => {
+    if (event.target === graphDialog) graphDialog.close();
+  });
+}
+
 document.querySelectorAll('input[type="file"]').forEach((input) => {
   input.addEventListener('change', () => {
     const note = input.parentElement.querySelector('.file-name');
