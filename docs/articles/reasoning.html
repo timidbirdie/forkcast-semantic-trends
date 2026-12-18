@@ -12,23 +12,18 @@
     <header class="nav">
       <a class="logo" href="../index.html">FORKCAST</a>
       <nav class="nav-links">
-        <a href="../analyze.html" data-lang-block="en">TRY IT</a>
-        <a href="../analyze.html" data-lang-block="ru">ПОПРОБОВАТЬ</a>
-        <a href="../method.html" data-lang-block="en">HOW IT WORKS</a>
-        <a href="../method.html" data-lang-block="ru">КАК ЭТО РАБОТАЕТ</a>
-        <a href="why-this-one.html" data-lang-block="en">ARTICLES</a>
-        <a href="why-this-one.html" data-lang-block="ru">СТАТЬИ</a>
-        <a href="../index.html#future" data-lang-block="en">FUTURE</a>
-        <a href="../index.html#future" data-lang-block="ru">ДАЛЬШЕ</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="en">CODE</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="ru">КОД</a>
+        <a href="../method.html" data-ru="МЕТОД">METHOD</a>
+        <a href="why-this-one.html" data-ru="СТАТЬИ">ARTICLES</a>
+        <a href="../index.html#who" data-ru="КОМУ">WHO IT'S FOR</a>
+        <a href="../index.html#future" data-ru="ДАЛЬШЕ">FUTURE</a>
+        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="КОД">CODE</a>
       </nav>
       <div class="langs">
         <button class="lang" type="button" data-set-lang="en">EN</button>
         <button class="lang" type="button" data-set-lang="ru">RU</button>
       </div>
     </header>
-    <article class="prose" data-lang-block="en"><h1>Reasoning You Can Trust: A Graph of Connections, CausalCoT, and the Blind Test</h1>
+    <article class="prose" data-swap="article-ru"><h1>Reasoning You Can Trust: A Graph of Connections, CausalCoT, and the Blind Test</h1>
 <p>Large language models have an awkward talent: they imitate reasoning effortlessly. Ask a model to compare two videos step by step—meaning, cultural context, and "three ways it could have failed"—and it will hand back a crisp, persuasive report. Yet how do you know those intermediate steps actually drove its conclusion, rather than serving as stage dressing written on top of an instant guess?</p>
 <p>That question goes straight to the core of <strong>Forkcast</strong>. If the goal is to teach AI to think through connections instead of retelling surfaces, we need a way to verify that its reasoning truly runs through a world model rather than backward rationalization.</p>
 <h2>Attention Leakage: When a Chain of Thought Is Just Theater</h2>
@@ -59,7 +54,7 @@
 <p>Still, the shift in mindset is already clear: stop asking machines to write flattering stories after the numbers are in, and teach them to see the branching tree of what could have failed, the cultural web behind the scene, and the real weight of every assumption.</p>
 <h2>Sources</h2>
 <ul><li>Dominici G., McMillan T., Barez F., Langheinrich M., Gjoreski M. Causal Chain of Thought: Mitigating Attention Leakage via Context Isolation, 2026: https://arxiv.org/abs/2610.31639</li><li>CounterBench: A Benchmark for Counterfactual Reasoning in Large Language Models, 2025: https://arxiv.org/abs/2502.11008</li><li>Brady Neal. 4 - Causal Models, Introduction to Causal Inference: https://www.youtube.com/watch?v=AuZu0L0PEgk</li><li>Mildly Elsewhere (Pair A): https://www.youtube.com/shorts/Wdak3qXjY5A and https://www.youtube.com/shorts/2pae7WRHT-c</li><li>Upworthy Research Archive: https://github.com/natematias/upworthy-archive</li><li>Upworthy Research Archive overview: https://upworthy.natematias.com/about-the-archive.html</li><li>TikTok Creator and Video Engagement (200K): https://huggingface.co/datasets/lingbow/tiktok-video-engagement-200k</li><li>Lake B. M., Ullman T. D., Tenenbaum J. B., Gershman S. J. Building Machines That Learn and Think Like People, 2017: https://arxiv.org/abs/1604.00289</li></ul></article>
-    <article class="prose" data-lang-block="ru"><h1>Рассуждение, которому можно верить: граф связей, CausalCoT и слепая проверка</h1>
+    <template id="article-ru"><h1>Рассуждение, которому можно верить: граф связей, CausalCoT и слепая проверка</h1>
 <p>У языковых моделей есть неприятное свойство: они блестяще имитируют рассуждение. Можно попросить модель разобрать два ролика по шагам, выписать смысл, культурный контекст и «три пути провала» — и получить аккуратный, логичный отчёт. Но откуда мы знаем, что эти шаги действительно определили её вывод, а не были красиво дописаны поверх мгновенной догадки?</p>
 <p>Эта проблема касается самой сути Forkcast. Если мы хотим научить нейросеть мыслить через связи, а не пересказывать увиденное, нам нужен способ проверить, что её рассуждение опирается на модель мира, а не на гладкую подгонку.</p>
 <h2>Утечка внимания и почему цепочка мыслей бывает бутафорской</h2>
@@ -89,7 +84,7 @@
 <p>Важно называть вещи своими именами. <strong>Forkcast</strong> на этом этапе — это метод рассуждения и план слепой проверки, а не готовый программный продукт и не дообученная нейросеть. Слепой тест ещё не проведён, код не написан. Дообучение модели имеет смысл рассматривать только позже — когда появятся сотни проверенных пар и станет ясно, что сама архитектура рассуждения действительно работает лучше обычного пересказа.</p>
 <p>Но сам сдвиг уже понятен. Перестать спрашивать у машины «почему это красиво сработало» задним числом — и научить её видеть дерево неслучившихся веток, культурные связи и цену каждого допущения.</p>
 <h2>Источники</h2>
-<ul><li>Dominici G., McMillan T., Barez F., Langheinrich M., Gjoreski M. Causal Chain of Thought: Mitigating Attention Leakage via Context Isolation, 2026: https://arxiv.org/abs/2610.31639</li><li>CounterBench: A Benchmark for Counterfactual Reasoning in Large Language Models, 2025: https://arxiv.org/abs/2502.11008</li><li>Brady Neal. 4 - Causal Models, Introduction to Causal Inference: https://www.youtube.com/watch?v=AuZu0L0PEgk</li><li>Канал Mildly Elsewhere (пара A): https://www.youtube.com/shorts/Wdak3qXjY5A и https://www.youtube.com/shorts/2pae7WRHT-c</li><li>Upworthy Research Archive: https://github.com/natematias/upworthy-archive</li><li>Upworthy Research Archive, описание данных: https://upworthy.natematias.com/about-the-archive.html</li><li>TikTok Creator and Video Engagement (200K): https://huggingface.co/datasets/lingbow/tiktok-video-engagement-200k</li><li>Lake B. M., Ullman T. D., Tenenbaum J. B., Gershman S. J. Building Machines That Learn and Think Like People, 2017: https://arxiv.org/abs/1604.00289</li></ul></article>
+<ul><li>Dominici G., McMillan T., Barez F., Langheinrich M., Gjoreski M. Causal Chain of Thought: Mitigating Attention Leakage via Context Isolation, 2026: https://arxiv.org/abs/2610.31639</li><li>CounterBench: A Benchmark for Counterfactual Reasoning in Large Language Models, 2025: https://arxiv.org/abs/2502.11008</li><li>Brady Neal. 4 - Causal Models, Introduction to Causal Inference: https://www.youtube.com/watch?v=AuZu0L0PEgk</li><li>Канал Mildly Elsewhere (пара A): https://www.youtube.com/shorts/Wdak3qXjY5A и https://www.youtube.com/shorts/2pae7WRHT-c</li><li>Upworthy Research Archive: https://github.com/natematias/upworthy-archive</li><li>Upworthy Research Archive, описание данных: https://upworthy.natematias.com/about-the-archive.html</li><li>TikTok Creator and Video Engagement (200K): https://huggingface.co/datasets/lingbow/tiktok-video-engagement-200k</li><li>Lake B. M., Ullman T. D., Tenenbaum J. B., Gershman S. J. Building Machines That Learn and Think Like People, 2017: https://arxiv.org/abs/1604.00289</li></ul></template>
     <p><a href="why-this-one.html">1</a> · <a href="three-ways.html">2</a> · <a href="reasoning.html">3</a></p>
     <footer><span>Text: CC BY 4.0 · Anastasia, 2026</span></footer>
   </div>

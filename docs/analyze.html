@@ -13,29 +13,20 @@
     <header class="nav">
       <a class="logo" href="index.html">FORKCAST</a>
       <nav class="nav-links">
-        <a href="analyze.html" data-lang-block="en">TRY IT</a>
-        <a href="analyze.html" data-lang-block="ru">ПОПРОБОВАТЬ</a>
-        <a href="method.html" data-lang-block="en">HOW IT WORKS</a>
-        <a href="method.html" data-lang-block="ru">КАК ЭТО РАБОТАЕТ</a>
-        <a href="articles/why-this-one.html" data-lang-block="en">ARTICLES</a>
-        <a href="articles/why-this-one.html" data-lang-block="ru">СТАТЬИ</a>
-        <a href="index.html#who" data-lang-block="en">WHO IT'S FOR</a>
-        <a href="index.html#who" data-lang-block="ru">КОМУ</a>
-        <a href="index.html#future" data-lang-block="en">FUTURE</a>
-        <a href="index.html#future" data-lang-block="ru">ДАЛЬШЕ</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="en">CODE</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="ru">КОД</a>
+        <a href="method.html" data-ru="МЕТОД">METHOD</a>
+        <a href="articles/why-this-one.html" data-ru="СТАТЬИ">ARTICLES</a>
+        <a href="index.html#who" data-ru="КОМУ">WHO IT'S FOR</a>
+        <a href="index.html#future" data-ru="ДАЛЬШЕ">FUTURE</a>
+        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="КОД">CODE</a>
       </nav>
       <div class="langs">
         <button class="lang" type="button" data-set-lang="en">EN</button>
         <button class="lang" type="button" data-set-lang="ru">RU</button>
       </div>
     </header>
-    <p class="section-kicker" data-lang-block="en">STRICT BLIND MODE</p>
-    <p class="section-kicker" data-lang-block="ru">СТРОГИЙ СЛЕПОЙ РЕЖИМ</p>
-    <h1 data-lang-block="en">Analyze a pair</h1>
-    <h1 data-lang-block="ru">Разобрать пару</h1>
-    <p id="status" class="banner">Checking where this page is running.</p>
+    <p class="section-kicker" data-ru="ТОЛЬКО ЧАСТНЫЙ СЕРВЕР">PRIVATE SERVER ONLY</p>
+    <h1 data-ru="Частный запуск">A private run</h1>
+    <p id="status" class="banner" data-ru="Эта публичная страница не запускает живой разбор и не тратит ключ Grok. На компьютере, где лежит ключ, запустите сервер, откройте его адрес и введите токен доступа.">This public page does not run live analysis and cannot spend a Grok key. On the computer that holds the key, run the server and open that address, then enter the access token.</p>
     <form id="analyze-form" class="panel">
       <div class="form-row">
         <input name="link1" data-ph-en="YouTube link 1" data-ph-ru="Ссылка YouTube 1" data-label-en="Video link 1" data-label-ru="Ссылка на ролик 1" placeholder="YouTube link 1" aria-label="Video link 1">
@@ -44,51 +35,42 @@
       <div class="form-row">
         <label class="file-pick">
           <input name="file1" type="file" accept="video/*" data-label-en="Video file 1" data-label-ru="Видеофайл 1" aria-label="Video file 1">
-          <span data-lang-block="en">Choose video 1</span>
-          <span data-lang-block="ru">Выбрать ролик 1</span>
+          <span class="file-label" data-ru="Выбрать ролик 1">Choose video 1</span>
           <span class="file-name"></span>
         </label>
         <label class="file-pick">
           <input name="file2" type="file" accept="video/*" data-label-en="Video file 2" data-label-ru="Видеофайл 2" aria-label="Video file 2">
-          <span data-lang-block="en">Choose video 2</span>
-          <span data-lang-block="ru">Выбрать ролик 2</span>
+          <span class="file-label" data-ru="Выбрать ролик 2">Choose video 2</span>
           <span class="file-name"></span>
         </label>
       </div>
       <p id="token-field" hidden>
-        <label><span data-lang-block="en">Access token</span><span data-lang-block="ru">Токен доступа</span> <input class="token" name="token" type="password" autocomplete="current-password"></label>
+        <label><span data-ru="Токен доступа">Access token</span> <input class="token" name="token" type="password" autocomplete="current-password"></label>
       </p>
-      <button class="btn" type="submit" data-lang-block="en">Analyze</button>
-      <button class="btn" type="submit" data-lang-block="ru">Разобрать</button>
+      <button class="btn" type="submit" data-ru="Разобрать">Analyze</button>
     </form>
     <p id="progress" class="progress"></p>
     <div id="results" class="results"></div>
     <p>
-      <button type="button" class="btn ghost" id="show-log">Step log</button>
+      <button type="button" class="btn ghost" id="show-log" data-ru="Журнал шагов">Step log</button>
     </p>
     <pre id="log" class="log" hidden></pre>
     <section class="panel">
-      <h2 data-lang-block="en">After the first result</h2>
-      <h2 data-lang-block="ru">После первого результата</h2>
-      <p data-lang-block="en">Comments stay closed in the first run. To try traces-after mode, paste comments here and run again. They reach node T only after H is recorded.</p>
-      <p data-lang-block="ru">В первом прогоне комментарии закрыты. Чтобы проверить режим «следы после ответа», вставьте комментарии и запустите снова. Узел T получит их только после записи H.</p>
+      <h2 data-ru="После первого результата">After the first result</h2>
+      <p data-ru="В первом прогоне комментарии закрыты. Чтобы проверить режим «следы после ответа», вставьте комментарии и запустите снова. Узел T получит их только после записи H.">Comments stay closed in the first run. To try traces-after mode, paste comments here and run again. They reach node T only after H is recorded.</p>
       <textarea id="comments" rows="4" data-ph-en="Optional comments" data-ph-ru="Комментарии, если нужны" placeholder="Optional comments"></textarea>
-      <button type="button" class="btn ghost" id="traces" data-lang-block="en">Run with traces after the answer</button>
-      <button type="button" class="btn ghost" id="traces-ru" data-lang-block="ru" onclick="document.getElementById('traces').click()">Запустить со следами после ответа</button>
+      <button type="button" class="btn ghost" id="traces" data-ru="Запустить со следами после ответа">Run with traces after the answer</button>
     </section>
     <section class="illustration">
-      <p class="kicker" data-lang-block="en">ILLUSTRATION OF THE OUTPUT FORMAT — NOT A MODEL RESULT</p>
-      <p class="kicker" data-lang-block="ru">ОБРАЗЕЦ ФОРМЫ ОТВЕТА — ЭТО НЕ РЕЗУЛЬТАТ МОДЕЛИ</p>
-      <p data-lang-block="en">Video 1, a paper boat in a gutter. Video 2, a paper crane on a windowsill. A real result would name one of them, list three failure paths for each, give a hypothesis, and show a plain hook-structure-pace breakdown beside it. The lines below are a picture of that shape, written by hand.</p>
-      <p data-lang-block="ru">Ролик 1 — бумажный кораблик в луже. Ролик 2 — бумажный журавль на подоконнике. Настоящий результат назовёт один из них, даст три пути провала каждому, гипотезу и рядом обычный разбор хука, структуры и темпа. Строки ниже только показывают эту форму и написаны вручную.</p>
-      <pre data-lang-block="en">choice: video 1
+      <p class="kicker" data-ru="ОБРАЗЕЦ ФОРМЫ ОТВЕТА — ЭТО НЕ РЕЗУЛЬТАТ МОДЕЛИ">ILLUSTRATION OF THE OUTPUT FORMAT — NOT A MODEL RESULT</p>
+      <p data-ru="Ролик 1 — бумажный кораблик в луже. Ролик 2 — бумажный журавль на подоконнике. Настоящий результат назовёт один из них, даст три пути провала каждому, гипотезу и рядом обычный разбор хука, структуры и темпа. Строки ниже только показывают эту форму и написаны вручную.">Video 1, a paper boat in a gutter. Video 2, a paper crane on a windowsill. A real result would name one of them, list three failure paths for each, give a hypothesis, and show a plain hook-structure-pace breakdown beside it. The lines below are a picture of that shape, written by hand.</p>
+      <pre data-ru="выбор: ролик 1
+F1.1 Кораблик только милый, и вопрос закрывается слишком рано.
+F2.1 Журавля узнают ещё до конца.
+гипотеза: кораблик оставляет маленькое незавершённое действие. Это не вывод.">choice: video 1
 F1.1 The boat is only cute, and the question closes too early.
 F2.1 The crane is recognized before the end.
 hypothesis: the boat leaves a small unresolved action. This is not a finding.</pre>
-      <pre data-lang-block="ru">выбор: ролик 1
-F1.1 Кораблик только милый, и вопрос закрывается слишком рано.
-F2.1 Журавля узнают ещё до конца.
-гипотеза: кораблик оставляет маленькое незавершённое действие. Это не вывод.</pre>
     </section>
     <footer>
       <a href="index.html">Forkcast</a>

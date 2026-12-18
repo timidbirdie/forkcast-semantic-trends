@@ -27,7 +27,34 @@ function lang() {
   return document.documentElement.lang === 'ru' ? 'ru' : 'en';
 }
 
+const blockOriginals = new WeakMap();
+let languageCaptured = false;
+
+function applyLanguage() {
+  const current = lang();
+  if (!languageCaptured) {
+    document.querySelectorAll('[data-swap]').forEach((node) => blockOriginals.set(node, node.innerHTML));
+    document.querySelectorAll('[data-ru]').forEach((el) => {
+      if (!el.closest('template') && !el.hasAttribute('data-en')) el.setAttribute('data-en', el.textContent);
+    });
+    languageCaptured = true;
+  }
+  document.querySelectorAll('[data-ru]').forEach((el) => {
+    if (el.closest('template')) return;
+    const value = el.getAttribute(current === 'ru' ? 'data-ru' : 'data-en');
+    if (value != null) el.textContent = value;
+  });
+  document.querySelectorAll('[data-swap]').forEach((node) => {
+    const ru = document.getElementById(node.getAttribute('data-swap'));
+    node.innerHTML = current === 'ru' && ru ? ru.innerHTML : blockOriginals.get(node);
+  });
+  document.querySelectorAll('[data-set-lang]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.getAttribute('data-set-lang') === current));
+  });
+}
+
 function paintStatic() {
+  applyLanguage();
   const current = lang();
   document.querySelectorAll('[data-ph-en]').forEach((input) => {
     input.placeholder = input.getAttribute(current === 'ru' ? 'data-ph-ru' : 'data-ph-en') || '';
@@ -35,15 +62,9 @@ function paintStatic() {
   document.querySelectorAll('[data-label-en]').forEach((input) => {
     input.setAttribute('aria-label', input.getAttribute(current === 'ru' ? 'data-label-ru' : 'data-label-en') || '');
   });
-  const showLog = document.querySelector('#show-log');
-  if (showLog) showLog.textContent = current === 'ru' ? 'Журнал шагов' : 'Step log';
   const status = document.querySelector('#status');
   if (status && status.dataset.kind && copy[current][status.dataset.kind]) {
     status.textContent = copy[current][status.dataset.kind];
-  } else if (status && !status.dataset.kind) {
-    status.textContent = current === 'ru'
-      ? 'Проверяем, где открыта эта страница.'
-      : 'Checking where this page is running.';
   }
 }
 

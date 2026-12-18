@@ -13,16 +13,11 @@
     <header class="nav">
       <a class="logo" href="index.html">FORKCAST</a>
       <nav class="nav-links">
-        <a href="analyze.html" data-lang-block="en">TRY IT</a>
-        <a href="analyze.html" data-lang-block="ru">ПОПРОБОВАТЬ</a>
-        <a href="method.html" data-lang-block="en">HOW IT WORKS</a>
-        <a href="method.html" data-lang-block="ru">КАК ЭТО РАБОТАЕТ</a>
-        <a href="articles/why-this-one.html" data-lang-block="en">ARTICLES</a>
-        <a href="articles/why-this-one.html" data-lang-block="ru">СТАТЬИ</a>
-        <a href="index.html#future" data-lang-block="en">FUTURE</a>
-        <a href="index.html#future" data-lang-block="ru">ДАЛЬШЕ</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="en">CODE</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="ru">КОД</a>
+        <a href="method.html" data-ru="МЕТОД">METHOD</a>
+        <a href="articles/why-this-one.html" data-ru="СТАТЬИ">ARTICLES</a>
+        <a href="index.html#who" data-ru="КОМУ">WHO IT'S FOR</a>
+        <a href="index.html#future" data-ru="ДАЛЬШЕ">FUTURE</a>
+        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="КОД">CODE</a>
       </nav>
       <div class="langs">
         <button class="lang" type="button" data-set-lang="en">EN</button>
@@ -30,9 +25,8 @@
       </div>
     </header>
     <article class="prose">
-      <p class="kicker" data-lang-block="en">AGREED GRAPH · 18 DECEMBER 2026</p>
-      <p class="kicker" data-lang-block="ru">СОГЛАСОВАННЫЙ ГРАФ · 18 ДЕКАБРЯ 2026</p>
-      <div data-lang-block="en">
+      <p class="kicker" data-ru="СОГЛАСОВАННЫЙ ГРАФ · 18 ДЕКАБРЯ 2026">AGREED GRAPH · 18 DECEMBER 2026</p>
+      <div data-swap="method-ru">
         <h1>How a pair is read</h1>
         <p>The order of steps is fixed. Inside a step the model may ask its own clarifying questions. Those questions are saved in the log. Each step receives only the outputs it depends on. That isolation follows the idea of CausalCoT: it is about the procedure of reasoning, not about causes in the world.</p>
         <p>Node C, the context of the moment and the channel week, is not part of this graph. Cultural context is read inside M1 and M2 from the video's meaning and the model's cultural knowledge. News and politics are not fetched.</p>
@@ -46,7 +40,7 @@ Input → T ⇢ R</pre>
         <p>Strict blind mode, the first run, does not open comments. Traces-after mode opens comments for T only after H is recorded. During the blind steps the model is not given web search.</p>
         <p>An intervention replaces the cultural reading in M1 by hand and reruns D, the failure paths, H, and then the check and the report, which depend on H.</p>
       </div>
-      <div data-lang-block="ru">
+      <template id="method-ru">
         <h1>Как читается пара</h1>
         <p>Порядок шагов закреплён. Внутри шага модель может задать свои уточняющие вопросы. Они сохраняются в журнале. Каждый шаг получает только то, от чего зависит. Эта изоляция следует идее CausalCoT: речь о порядке рассуждения, а не о причинах в мире.</p>
         <p>Узла C, контекста момента и недели канала, в графе нет. Культурный контекст читается в M1 и M2 из смысла ролика и знаний модели о культуре. Новости и политика не подтягиваются.</p>
@@ -59,7 +53,7 @@ P1, P2 → B → E
         <p>P описывает. S читает смысл. M читает глубинный смысл и культуру. D сравнивает. Каждый узел F пишет один контрфактический путь провала и не видит остальные. H видит только шесть путей и выбирает. B — обычный разбор хука, структуры и темпа. T — следы зрителей, режим решает, открыты ли комментарии. E открывает ключ с просмотрами. R — отчёт.</p>
         <p>Строгий слепой режим, он же первый запуск, комментарии не открывает. Режим «следы после ответа» открывает их узлу T только после записи H. На слепых шагах веб-поиск модели не даётся.</p>
         <p>Вмешательство вручную заменяет культурное прочтение в M1 и заново запускает D, пути провала, H, а затем сверку и отчёт, потому что они зависят от H.</p>
-      </div>
+      </template>
       <img src="img/graph.png" alt="Forkcast pair graph without node C">
     </article>
     <footer><a href="index.html">Forkcast</a><span>MIT · CC BY 4.0</span></footer>

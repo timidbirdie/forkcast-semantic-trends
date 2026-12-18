@@ -84,24 +84,19 @@ function page(slug, en, ru) {
     <header class="nav">
       <a class="logo" href="../index.html">FORKCAST</a>
       <nav class="nav-links">
-        <a href="../analyze.html" data-lang-block="en">TRY IT</a>
-        <a href="../analyze.html" data-lang-block="ru">ПОПРОБОВАТЬ</a>
-        <a href="../method.html" data-lang-block="en">HOW IT WORKS</a>
-        <a href="../method.html" data-lang-block="ru">КАК ЭТО РАБОТАЕТ</a>
-        <a href="why-this-one.html" data-lang-block="en">ARTICLES</a>
-        <a href="why-this-one.html" data-lang-block="ru">СТАТЬИ</a>
-        <a href="../index.html#future" data-lang-block="en">FUTURE</a>
-        <a href="../index.html#future" data-lang-block="ru">ДАЛЬШЕ</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="en">CODE</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="ru">КОД</a>
+        <a href="../method.html" data-ru="МЕТОД">METHOD</a>
+        <a href="why-this-one.html" data-ru="СТАТЬИ">ARTICLES</a>
+        <a href="../index.html#who" data-ru="КОМУ">WHO IT'S FOR</a>
+        <a href="../index.html#future" data-ru="ДАЛЬШЕ">FUTURE</a>
+        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="КОД">CODE</a>
       </nav>
       <div class="langs">
         <button class="lang" type="button" data-set-lang="en">EN</button>
         <button class="lang" type="button" data-set-lang="ru">RU</button>
       </div>
     </header>
-    <article class="prose" data-lang-block="en">${en}</article>
-    <article class="prose" data-lang-block="ru">${ru}</article>
+    <article class="prose" data-swap="article-ru">${en}</article>
+    <template id="article-ru">${ru}</template>
     <p><a href="why-this-one.html">1</a> · <a href="three-ways.html">2</a> · <a href="reasoning.html">3</a></p>
     <footer><span>Text: CC BY 4.0 · Anastasia, 2026</span></footer>
   </div>

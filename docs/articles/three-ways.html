@@ -12,23 +12,18 @@
     <header class="nav">
       <a class="logo" href="../index.html">FORKCAST</a>
       <nav class="nav-links">
-        <a href="../analyze.html" data-lang-block="en">TRY IT</a>
-        <a href="../analyze.html" data-lang-block="ru">ПОПРОБОВАТЬ</a>
-        <a href="../method.html" data-lang-block="en">HOW IT WORKS</a>
-        <a href="../method.html" data-lang-block="ru">КАК ЭТО РАБОТАЕТ</a>
-        <a href="why-this-one.html" data-lang-block="en">ARTICLES</a>
-        <a href="why-this-one.html" data-lang-block="ru">СТАТЬИ</a>
-        <a href="../index.html#future" data-lang-block="en">FUTURE</a>
-        <a href="../index.html#future" data-lang-block="ru">ДАЛЬШЕ</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="en">CODE</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="ru">КОД</a>
+        <a href="../method.html" data-ru="МЕТОД">METHOD</a>
+        <a href="why-this-one.html" data-ru="СТАТЬИ">ARTICLES</a>
+        <a href="../index.html#who" data-ru="КОМУ">WHO IT'S FOR</a>
+        <a href="../index.html#future" data-ru="ДАЛЬШЕ">FUTURE</a>
+        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="КОД">CODE</a>
       </nav>
       <div class="langs">
         <button class="lang" type="button" data-set-lang="en">EN</button>
         <button class="lang" type="button" data-set-lang="ru">RU</button>
       </div>
     </header>
-    <article class="prose" data-lang-block="en"><h1>Three Ways It Could Have Failed: How Semantic Trend Analysis Works</h1>
+    <article class="prose" data-swap="article-ru"><h1>Three Ways It Could Have Failed: How Semantic Trend Analysis Works</h1>
 <p>Ask any large language model why a short video reached millions of views and within three seconds you will get polished prose: "strong visual hook," "tight pacing," "satisfying payoff." The trouble is that the same model will write nearly identical praise for a sibling video on the same channel that stalled at fifty thousand views. It is not reasoning about causes—it is retelling the visible surface and fitting it to an outcome it already knows.</p>
 <p>To break that habit, <strong>Forkcast</strong> rests on a single rule:</p>
 <blockquote>Before answering why a video took off, list three ways it could have failed and why those branches didn't happen.</blockquote>
@@ -67,7 +62,7 @@
 <p>Yet a single prompt is not enough. A language model can easily fake every step—guessing the answer on line one and inventing three failure paths afterward for show. How to make the model's reasoning genuinely accountable—and test it blind—is the subject of the third article.</p>
 <h2>Sources</h2>
 <ul><li>Forkcast core rule: "Before answering why a video took off, list three ways it could have failed and why those branches didn't happen."</li><li>Mildly Elsewhere on YouTube: https://www.youtube.com/@mildlyelsewhere</li><li>Pair A: https://www.youtube.com/shorts/Wdak3qXjY5A and https://www.youtube.com/shorts/2pae7WRHT-c</li><li>Stanford Encyclopedia of Philosophy, Counterfactual Theories of Causation: https://plato.stanford.edu/entries/causation-counterfactual/</li><li>Stanford Encyclopedia of Philosophy, Nelson Goodman: https://plato.stanford.edu/entries/goodman/</li><li>Pearl J. The Three Layer Causal Hierarchy: https://causality.cs.ucla.edu/blog/index.php/2016/07/09/the-three-layer-causal-hierarchy/</li><li>Lord C. G., Lepper M. R., Preston E. Considering the opposite: A corrective strategy for social judgment, 1984: https://doi.org/10.1037/0022-3514.47.6.1231</li><li>Klein G. Performing a Project Premortem, Harvard Business Review, 2007: https://hbr.org/2007/09/performing-a-project-premortem</li><li>Rhizome (philosophy): https://en.wikipedia.org/wiki/Rhizome_%28philosophy%29</li><li>Actor-network theory: https://en.wikipedia.org/wiki/Actor%E2%80%93network_theory</li><li>Lake B. M., Ullman T. D., Tenenbaum J. B., Gershman S. J. Building Machines That Learn and Think Like People, 2017: https://arxiv.org/abs/1604.00289</li></ul></article>
-    <article class="prose" data-lang-block="ru"><h1>Три пути провала: как устроен семантический анализ трендов</h1>
+    <template id="article-ru"><h1>Три пути провала: как устроен семантический анализ трендов</h1>
 <p>Попросите любую языковую модель объяснить, почему короткий ролик набрал миллионы просмотров, и через три секунды вы получите безупречный текст: «сильный визуальный хук», «высокий темп», «контраст в финале». Проблема в том, что точно такой же текст модель напишет и про соседний ролик того же автора, который едва добрался до пятидесяти тысяч. Она не рассуждает о причинах — она пересказывает видимую поверхность и подгоняет её под известный результат.</p>
 <p>Чтобы сломать эту привычку, в центре метода <strong>Forkcast</strong> стоит одно короткое правило:</p>
 <blockquote>Before answering why a video took off, list three ways it could have failed and why those branches didn't happen.</blockquote>
@@ -108,7 +103,7 @@
 <p>Человек, пролистывая ленту, не разбирает видео на чек-лист. За две секунды он считывает целую паутину связей: что здесь странного, какой вопрос остался без ответа, какую знакомую тревогу это трогает, захочется ли переслать это другу. Это и есть мышление через связи — то, чем живое понимание отличается от гладкого пересказа (ср. <a href="https://arxiv.org/abs/1604.00289">Lake et al., 2017</a>).</p>
 <p>Но одного красивого промпта мало. Языковая модель легко может притвориться, что прошла все шаги, а на самом деле угадать ответ с первой строки и дописать «три пути провала» для вида. Как заставить рассуждение модели быть по-настоящему честным и проверяемым — рассказывает третья статья.</p>
 <h2>Источники</h2>
-<ul><li>Правило метода Forkcast: «Before answering why a video took off, list three ways it could have failed and why those branches didn't happen»</li><li>Канал Mildly Elsewhere: https://www.youtube.com/@mildlyelsewhere</li><li>Пара A: https://www.youtube.com/shorts/Wdak3qXjY5A и https://www.youtube.com/shorts/2pae7WRHT-c</li><li>Stanford Encyclopedia of Philosophy, Counterfactual Theories of Causation: https://plato.stanford.edu/entries/causation-counterfactual/</li><li>Контрфактуал: https://ru.wikipedia.org/wiki/Контрфактуал</li><li>Stanford Encyclopedia of Philosophy, Nelson Goodman: https://plato.stanford.edu/entries/goodman/</li><li>Pearl J. The Three Layer Causal Hierarchy: https://causality.cs.ucla.edu/blog/index.php/2016/07/09/the-three-layer-causal-hierarchy/</li><li>Lord C. G., Lepper M. R., Preston E. Considering the opposite: A corrective strategy for social judgment, 1984: https://doi.org/10.1037/0022-3514.47.6.1231</li><li>Klein G. Performing a Project Premortem, Harvard Business Review, 2007: https://hbr.org/2007/09/performing-a-project-premortem</li><li>Ризома: https://ru.wikipedia.org/wiki/Ризома</li><li>Акторно-сетевая теория: https://ru.wikipedia.org/wiki/Акторно-сетевая_теория</li><li>Lake B. M., Ullman T. D., Tenenbaum J. B., Gershman S. J. Building Machines That Learn and Think Like People, 2017: https://arxiv.org/abs/1604.00289</li></ul></article>
+<ul><li>Правило метода Forkcast: «Before answering why a video took off, list three ways it could have failed and why those branches didn't happen»</li><li>Канал Mildly Elsewhere: https://www.youtube.com/@mildlyelsewhere</li><li>Пара A: https://www.youtube.com/shorts/Wdak3qXjY5A и https://www.youtube.com/shorts/2pae7WRHT-c</li><li>Stanford Encyclopedia of Philosophy, Counterfactual Theories of Causation: https://plato.stanford.edu/entries/causation-counterfactual/</li><li>Контрфактуал: https://ru.wikipedia.org/wiki/Контрфактуал</li><li>Stanford Encyclopedia of Philosophy, Nelson Goodman: https://plato.stanford.edu/entries/goodman/</li><li>Pearl J. The Three Layer Causal Hierarchy: https://causality.cs.ucla.edu/blog/index.php/2016/07/09/the-three-layer-causal-hierarchy/</li><li>Lord C. G., Lepper M. R., Preston E. Considering the opposite: A corrective strategy for social judgment, 1984: https://doi.org/10.1037/0022-3514.47.6.1231</li><li>Klein G. Performing a Project Premortem, Harvard Business Review, 2007: https://hbr.org/2007/09/performing-a-project-premortem</li><li>Ризома: https://ru.wikipedia.org/wiki/Ризома</li><li>Акторно-сетевая теория: https://ru.wikipedia.org/wiki/Акторно-сетевая_теория</li><li>Lake B. M., Ullman T. D., Tenenbaum J. B., Gershman S. J. Building Machines That Learn and Think Like People, 2017: https://arxiv.org/abs/1604.00289</li></ul></template>
     <p><a href="why-this-one.html">1</a> · <a href="three-ways.html">2</a> · <a href="reasoning.html">3</a></p>
     <footer><span>Text: CC BY 4.0 · Anastasia, 2026</span></footer>
   </div>
