@@ -5,22 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>why-this-one · Forkcast</title>
   <link rel="stylesheet" href="../css/site.css">
-  <script>try{if(localStorage.getItem('forkcast-lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
-  <style>.prose{padding:22px 8px 40px} .prose table{border-collapse:collapse;width:100%} .prose td,.prose th{border:1px solid rgba(255,255,255,.12);padding:6px 8px;vertical-align:top} .table-wrap{overflow:auto}</style>
+  <script>try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='ru'||q==='en')?q:localStorage.getItem('forkcast-lang');if(l==='ru')document.documentElement.lang='ru';if(q==='ru'||q==='en')localStorage.setItem('forkcast-lang',q)}catch(e){}</script>
 </head>
 <body>
   <div class="wrap">
     <header class="nav">
       <a class="logo" href="../index.html">FORKCAST</a>
       <nav class="nav-links">
-        <a href="../analyze.html">TRY IT</a>
-        <a href="../method.html">HOW IT WORKS</a>
-        <a href="why-this-one.html">ARTICLES</a>
-        <a href="../index.html#future">FUTURE</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends">CODE</a>
+        <a href="../analyze.html" data-lang-block="en">TRY IT</a>
+        <a href="../analyze.html" data-lang-block="ru">ПОПРОБОВАТЬ</a>
+        <a href="../method.html" data-lang-block="en">HOW IT WORKS</a>
+        <a href="../method.html" data-lang-block="ru">КАК ЭТО РАБОТАЕТ</a>
+        <a href="why-this-one.html" data-lang-block="en">ARTICLES</a>
+        <a href="why-this-one.html" data-lang-block="ru">СТАТЬИ</a>
+        <a href="../index.html#future" data-lang-block="en">FUTURE</a>
+        <a href="../index.html#future" data-lang-block="ru">ДАЛЬШЕ</a>
+        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="en">CODE</a>
+        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="ru">КОД</a>
       </nav>
-      <button class="lang" type="button" data-set-lang="en">EN</button>
-      <button class="lang" type="button" data-set-lang="ru">RU</button>
+      <div class="langs">
+        <button class="lang" type="button" data-set-lang="en">EN</button>
+        <button class="lang" type="button" data-set-lang="ru">RU</button>
+      </div>
     </header>
     <article class="prose" data-lang-block="en"><h1>Why Does This Video Take Off When a Similar One Doesn't?</h1>
 <p>Two short videos go up on the same channel two days apart. They share the same 3D-animation format, the same narrative engine, and the same premise: a farmer saves livestock from extreme weather by doing something that looks absurd, while a neighbor laughs and does the "sensible" thing. One video reaches 4,855,090 views; the other stops at 50,657. That is a 95.8× gap—and the usual answer, "the winner had a stronger hook," explains almost nothing, because on the level of craft both videos were built from the exact same blueprint.</p>

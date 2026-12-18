@@ -27,13 +27,44 @@ function lang() {
   return document.documentElement.lang === 'ru' ? 'ru' : 'en';
 }
 
+function paintStatic() {
+  const current = lang();
+  document.querySelectorAll('[data-ph-en]').forEach((input) => {
+    input.placeholder = input.getAttribute(current === 'ru' ? 'data-ph-ru' : 'data-ph-en') || '';
+  });
+  document.querySelectorAll('[data-label-en]').forEach((input) => {
+    input.setAttribute('aria-label', input.getAttribute(current === 'ru' ? 'data-label-ru' : 'data-label-en') || '');
+  });
+  const showLog = document.querySelector('#show-log');
+  if (showLog) showLog.textContent = current === 'ru' ? 'Журнал шагов' : 'Step log';
+  const status = document.querySelector('#status');
+  if (status && status.dataset.kind && copy[current][status.dataset.kind]) {
+    status.textContent = copy[current][status.dataset.kind];
+  } else if (status && !status.dataset.kind) {
+    status.textContent = current === 'ru'
+      ? 'Проверяем, где открыта эта страница.'
+      : 'Checking where this page is running.';
+  }
+}
+
 document.querySelectorAll('[data-set-lang]').forEach((button) => {
   button.addEventListener('click', () => {
     const next = button.getAttribute('data-set-lang');
     document.documentElement.lang = next;
     try { localStorage.setItem('forkcast-lang', next); } catch (error) {}
-    const status = document.querySelector('#status');
-    if (status && status.dataset.kind) status.textContent = copy[lang()][status.dataset.kind];
+    paintStatic();
+  });
+});
+
+paintStatic();
+
+document.querySelectorAll('input[type="file"]').forEach((input) => {
+  input.addEventListener('change', () => {
+    const note = input.parentElement.querySelector('.file-name');
+    if (!note) return;
+    const name = input.files[0]?.name || '';
+    note.textContent = name;
+    input.parentElement.classList.toggle('chosen', Boolean(name));
   });
 });
 

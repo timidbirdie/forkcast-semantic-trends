@@ -77,22 +77,28 @@ function page(slug, en, ru) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${slug} · Forkcast</title>
   <link rel="stylesheet" href="../css/site.css">
-  <script>try{if(localStorage.getItem('forkcast-lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
-  <style>.prose{padding:22px 8px 40px} .prose table{border-collapse:collapse;width:100%} .prose td,.prose th{border:1px solid rgba(255,255,255,.12);padding:6px 8px;vertical-align:top} .table-wrap{overflow:auto}</style>
+  <script>try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='ru'||q==='en')?q:localStorage.getItem('forkcast-lang');if(l==='ru')document.documentElement.lang='ru';if(q==='ru'||q==='en')localStorage.setItem('forkcast-lang',q)}catch(e){}</script>
 </head>
 <body>
   <div class="wrap">
     <header class="nav">
       <a class="logo" href="../index.html">FORKCAST</a>
       <nav class="nav-links">
-        <a href="../analyze.html">TRY IT</a>
-        <a href="../method.html">HOW IT WORKS</a>
-        <a href="why-this-one.html">ARTICLES</a>
-        <a href="../index.html#future">FUTURE</a>
-        <a href="https://github.com/timidbirdie/forkcast-semantic-trends">CODE</a>
+        <a href="../analyze.html" data-lang-block="en">TRY IT</a>
+        <a href="../analyze.html" data-lang-block="ru">ПОПРОБОВАТЬ</a>
+        <a href="../method.html" data-lang-block="en">HOW IT WORKS</a>
+        <a href="../method.html" data-lang-block="ru">КАК ЭТО РАБОТАЕТ</a>
+        <a href="why-this-one.html" data-lang-block="en">ARTICLES</a>
+        <a href="why-this-one.html" data-lang-block="ru">СТАТЬИ</a>
+        <a href="../index.html#future" data-lang-block="en">FUTURE</a>
+        <a href="../index.html#future" data-lang-block="ru">ДАЛЬШЕ</a>
+        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="en">CODE</a>
+        <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-lang-block="ru">КОД</a>
       </nav>
-      <button class="lang" type="button" data-set-lang="en">EN</button>
-      <button class="lang" type="button" data-set-lang="ru">RU</button>
+      <div class="langs">
+        <button class="lang" type="button" data-set-lang="en">EN</button>
+        <button class="lang" type="button" data-set-lang="ru">RU</button>
+      </div>
     </header>
     <article class="prose" data-lang-block="en">${en}</article>
     <article class="prose" data-lang-block="ru">${ru}</article>
