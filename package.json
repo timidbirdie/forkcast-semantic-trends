@@ -1,0 +1,14 @@
+{
+  "name": "forkcast",
+  "private": true,
+  "type": "module",
+  "description": "Forkcast: blind semantic trend analysis of near-identical videos.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

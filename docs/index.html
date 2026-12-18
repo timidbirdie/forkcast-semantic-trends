@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forkcast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@380;560&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>try{if(localStorage.getItem('forkcast-lang')==='ru')document.documentElement.lang='ru'}catch(e){}</script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="logo" href="index.html">FORKCAST</a>
+      <nav class="nav-links">
+        <a href="analyze.html">TRY IT</a>
+        <a href="method.html">HOW IT WORKS</a>
+        <a href="articles/why-this-one.html">ARTICLES</a>
+        <a href="#who">WHO IT'S FOR</a>
+        <a href="#future">FUTURE</a>
+        <a href="https://github.com/timidbirdie/forkcast-semantic-trends">CODE</a>
+      </nav>
+      <button class="lang" type="button" data-set-lang="en">EN</button>
+      <button class="lang" type="button" data-set-lang="ru">RU</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="kicker">SEMANTIC TREND ANALYSIS · EARLY PROTOTYPE</p>
+        <h1><span data-lang-block="en">Why this video,</span><span data-lang-block="ru">Почему этот ролик,</span> <span class="grad" data-lang-block="en">and not its twin?</span><span class="grad" data-lang-block="ru">а не похожий?</span></h1>
+        <p class="lede" data-lang-block="en">Two nearly identical videos. One takes off, the other doesn't. Forkcast looks for the reason in meaning, cultural context, and the branches where each video could have failed.</p>
+        <p class="lede" data-lang-block="ru">Два почти одинаковых ролика. Один взлетает, другой нет. Forkcast ищет причину в смысле, культурном контексте и ветках, на которых каждый ролик мог провалиться.</p>
+        <div class="actions">
+          <a class="btn" href="analyze.html" data-lang-block="en">Try a breakdown</a>
+          <a class="btn" href="analyze.html" data-lang-block="ru">Разобрать пару</a>
+          <a class="btn ghost" href="articles/why-this-one.html" data-lang-block="en">Read the articles</a>
+          <a class="btn ghost" href="articles/why-this-one.html" data-lang-block="ru">Читать статьи</a>
+        </div>
+        <div class="pills">
+          <span>WORLD MODEL</span><span>COUNTERFACTUALS</span><span>CULTURAL CONTEXT</span><span>BLIND TEST</span>
+        </div>
+      </div>
+      <div class="stage">
+        <figure class="card-shot a">
+          <img src="img/hurricane.jpg" alt="Still from He Painted His Phone Number on Every Cow in a Hurricane">
+          <span class="shot-label">VIDEO A · MILDLY ELSEWHERE</span>
+          <span class="shot-note">views hidden · blind mode</span>
+        </figure>
+        <figure class="card-shot b">
+          <img src="img/blizzard.jpg" alt="Still from She Put a Frozen Calf in Her Bathtub During a Blizzard">
+          <span class="shot-label">VIDEO B · MILDLY ELSEWHERE</span>
+          <span class="shot-note">views hidden · blind mode</span>
+        </figure>
+        <aside class="branch-note">
+          <p class="kicker">BRANCHES OF POSSIBILITY</p>
+          <p data-lang-block="en">A trend is one branch that caught fire. Forkcast looks at the branches that didn't.</p>
+          <p data-lang-block="ru">Тренд — одна ветка, которая загорелась. Forkcast смотрит на те, которые не случились.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="try">
+      <p class="section-kicker">FIRST RUN</p>
+      <h2 data-lang-block="en">Two videos. One button.</h2>
+      <h2 data-lang-block="ru">Два ролика. Одна кнопка.</h2>
+      <p data-lang-block="en">Paste two links or upload two videos and press Analyze. The result shows which video Forkcast expects to have greater reach, three failure paths for each video, and a hypothesis about meaning and cultural context.</p>
+      <p data-lang-block="ru">Вставьте две ссылки или загрузите два ролика и нажмите Analyze. Результат: какой ролик модель ожидает увидеть с большим охватом, три пути провала у каждого и гипотеза о смысле и культурном контексте.</p>
+      <form class="panel form-row" action="analyze.html" method="get">
+        <input name="link1" placeholder="https://www.youtube.com/shorts/…" aria-label="Video 1">
+        <input name="link2" placeholder="https://www.youtube.com/shorts/…" aria-label="Video 2">
+        <button class="btn" type="submit">Analyze</button>
+      </form>
+    </section>
+
+    <section>
+      <p class="section-kicker">HOW IT WORKS</p>
+      <h2 data-lang-block="en">From description to causes</h2>
+      <h2 data-lang-block="ru">От описания к различию</h2>
+      <div class="steps">
+        <article class="step"><span>01 · P / S</span><h3 data-lang-block="en">Describe and read meaning</h3><h3 data-lang-block="ru">Описание и смысл</h3><p data-lang-block="en">Each video is described on its own. The model then reads what it is about and what question it leaves.</p><p data-lang-block="ru">Каждый ролик описывается отдельно. Затем модель читает, о чём он и какой вопрос оставляет.</p></article>
+        <article class="step"><span>02 · M</span><h3 data-lang-block="en">Cultural context</h3><h3 data-lang-block="ru">Культурный контекст</h3><p data-lang-block="en">Deep meaning, cultural pain, and how the same story can be read in different cultures.</p><p data-lang-block="ru">Глубинный смысл, культурная боль и как тот же сюжет читается в другой культуре.</p></article>
+        <article class="step"><span>03 · F</span><h3 data-lang-block="en">Three failure paths</h3><h3 data-lang-block="ru">Три пути провала</h3><p data-lang-block="en">For each video: three ways it could have failed to gain reach, and why those branches didn't happen.</p><p data-lang-block="ru">Для каждого ролика: три способа не набрать охват и почему эти ветки не случились.</p></article>
+        <article class="step"><span>04 · H / E</span><h3 data-lang-block="en">Hypothesis and check</h3><h3 data-lang-block="ru">Гипотеза и сверка</h3><p data-lang-block="en">The model chooses before the numbers are opened. The key is revealed only at the check.</p><p data-lang-block="ru">Модель выбирает до цифр. Ключ с просмотрами открывается только на сверке.</p></article>
+      </div>
+    </section>
+
+    <section id="who">
+      <p class="section-kicker">WHO IT'S FOR</p>
+      <h2 data-lang-block="en">People who need the why, not another counter</h2>
+      <h2 data-lang-block="ru">Тем, кому нужно «почему», а не ещё один счётчик</h2>
+      <div class="benefit-grid">
+        <article class="benefit step"><h3 data-lang-block="en">Authors and editors</h3><h3 data-lang-block="ru">Авторы и редакторы</h3><p data-lang-block="en">A reading of what a short video leaves open, before the view count writes the story backwards.</p><p data-lang-block="ru">Чтение того, какой вопрос оставляет короткий ролик, до того как просмотры допишут историю задом наперёд.</p></article>
+        <article class="benefit step"><h3 data-lang-block="en">Content teams and marketers</h3><h3 data-lang-block="ru">Контент-команды и маркетологи</h3><p data-lang-block="en">A way to explain what caught people, and why a near twin did not.</p><p data-lang-block="ru">Способ объяснить, что зацепило людей и почему почти такой же ролик не зацепил.</p></article>
+        <article class="benefit step"><h3 data-lang-block="en">Researchers</h3><h3 data-lang-block="ru">Исследователи</h3><p data-lang-block="en">A protocol for testing world models and counterfactual reasoning on real pairs. The blind test is planned, not scored.</p><p data-lang-block="ru">Протокол проверки модели мира и контрфактов на реальных парах. Слепой тест запланирован, а не посчитан.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">A REAL PAIR</p>
+      <h2>Mildly Elsewhere</h2>
+      <p data-lang-block="en">The articles use one public pair. The numbers below are YouTube figures checked on 18 December 2026. They are not a model result. On a live run they stay sealed until the check.</p>
+      <p data-lang-block="ru">В статьях разобрана одна публичная пара. Цифры ниже — данные YouTube на 18 декабря 2026 года. Это не результат модели. В живом разборе они закрыты до сверки.</p>
+      <div class="pair">
+        <figure>
+          <img src="img/hurricane.jpg" alt="Hurricane cows thumbnail">
+          <figcaption><a href="https://www.youtube.com/shorts/Wdak3qXjY5A">He Painted His Phone Number on Every Cow in a Hurricane</a> — 4,855,090 views</figcaption>
+        </figure>
+        <figure>
+          <img src="img/blizzard.jpg" alt="Blizzard calf thumbnail">
+          <figcaption><a href="https://www.youtube.com/shorts/2pae7WRHT-c">She Put a Frozen Calf in Her Bathtub During a Blizzard</a> — 50,657 views</figcaption>
+        </figure>
+      </div>
+      <p><a href="example.html">Example page</a></p>
+    </section>
+
+    <section id="future">
+      <p class="section-kicker">WHERE THE IDEA CAN GO</p>
+      <h2 data-lang-block="en">From a pair of videos to a map of culture</h2>
+      <h2 data-lang-block="ru">От пары роликов к карте культуры</h2>
+      <p data-lang-block="en">These are future directions for the research, not results that already exist.</p>
+      <p data-lang-block="ru">Это будущие направления исследования, а не уже сделанные результаты.</p>
+      <div class="future-grid">
+        <article><small>NEXT</small><h3 data-lang-block="en">Content teams</h3><h3 data-lang-block="ru">Контент-команды</h3><p data-lang-block="en">Help creators and marketers understand which meaning and cultural tension a piece of content touches.</p><p data-lang-block="ru">Помочь авторам и маркетологам увидеть, какой смысл и какое культурное напряжение задевает материал.</p></article>
+        <article><small>THEN</small><h3 data-lang-block="en">A layer of meaning</h3><h3 data-lang-block="ru">Слой смысла</h3><p data-lang-block="en">An interface that adds meaning, possible causes, and cultural context to streams of posts and videos.</p><p data-lang-block="ru">Слой поверх ленты: смысл, возможные причины и культурный контекст постов и роликов.</p></article>
+        <article><small>LATER</small><h3 data-lang-block="en">Cultural intelligence</h3><h3 data-lang-block="ru">Культурный интеллект</h3><p data-lang-block="en">Compare how the same story is read across countries, for brands, media, and cultural institutions.</p><p data-lang-block="ru">Сравнивать, как один сюжет читается в разных странах: для брендов, медиа и культурных институций.</p></article>
+        <article><small>HORIZON</small><h3 data-lang-block="en">A network of meanings</h3><h3 data-lang-block="ru">Сеть смыслов</h3><p data-lang-block="en">Connect meanings, people, objects, and cultural experience into one system, like a rhizome or an actor-network.</p><p data-lang-block="ru">Связать смыслы, людей, вещи и культурный опыт в одну систему, как ризому или акторную сеть.</p></article>
+      </div>
+      <div class="long">
+        <p class="kicker">THE LONG VIEW</p>
+        <h2 data-lang-block="en">Models that explore possible worlds before they explain the one that happened</h2>
+        <h2 data-lang-block="ru">Модели, которые сначала видят возможные миры</h2>
+        <p data-lang-block="en">The long-term aim is to teach a model to think through connections rather than retell, and to see a video the way a person does. A world model lets it ask "what if?" and walk through the branches that never happened.</p>
+        <p data-lang-block="ru">Дальняя цель — научить модель мыслить связями, а не пересказывать, и видеть ролик так, как его видит человек. Модель мира позволяет спросить «а если бы?» и пройти по веткам, которых не было.</p>
+      </div>
+    </section>
+
+    <section>
+      <p class="section-kicker">ARTICLES</p>
+      <div class="article-grid">
+        <a class="step" href="articles/why-this-one.html"><h3 data-lang-block="en">Why this one takes off</h3><h3 data-lang-block="ru">Почему этот стреляет</h3></a>
+        <a class="step" href="articles/three-ways.html"><h3 data-lang-block="en">Three ways it could have failed</h3><h3 data-lang-block="ru">Три пути провала</h3></a>
+        <a class="step" href="articles/reasoning.html"><h3 data-lang-block="en">Reasoning you can trust</h3><h3 data-lang-block="ru">Рассуждение, которому можно верить</h3></a>
+      </div>
+    </section>
+
+    <section class="status">
+      <p class="section-kicker">STATUS</p>
+      <p data-lang-block="en">Forkcast is a reasoning method and a blind-test plan. The graph is implemented in this repository. The blind test has not been run, and there is no accuracy figure. Live Grok calls happen only on a private server, after an access token check. This public page never sees the API key. The essays keep their text of 18 December 2026.</p>
+      <p data-lang-block="ru">Forkcast — это метод рассуждения и план слепого теста. Граф реализован в этом репозитории. Слепой тест ещё не проводился, цифры точности нет. Живые вызовы Grok идут только на частном сервере после проверки токена доступа. Публичная страница ключ не видит. Тексты статей оставлены как 18 декабря 2026 года.</p>
+    </section>
+
+    <footer>
+      <span>FORKCAST · CODE: MIT · TEXTS: CC BY 4.0</span>
+      <span>Anastasia, 2026</span>
+    </footer>
+  </div>
+  <script src="js/site.js"></script>
+</body>
+</html>
