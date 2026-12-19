@@ -7,7 +7,7 @@
   <meta name="description" content="Forkcast reads why one piece of content takes off and a near twin does not: meaning, cultural context, and the branches where each one could have failed.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@380;560&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=20261218">
+  <link rel="stylesheet" href="css/site.css?v=20261219">
   <script>try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='ru'||q==='en')?q:localStorage.getItem('forkcast-lang');if(l==='ru')document.documentElement.lang='ru';if(q==='ru'||q==='en')localStorage.setItem('forkcast-lang',q)}catch(e){}</script>
 </head>
 <body class="home">
@@ -15,7 +15,7 @@
     <a class="logo" href="index.html">FORKCAST</a>
     <nav class="nav-links">
       <a href="method.html" data-ru="МЕТОД">METHOD</a>
-      <a href="articles/why-this-one.html" data-ru="СТАТЬИ">ARTICLES</a>
+      <a href="articles/index.html" data-ru="СТАТЬИ">ARTICLES</a>
       <a href="#who" data-ru="КОМУ">WHO IT'S FOR</a>
       <a href="#future" data-ru="ДАЛЬШЕ">FUTURE</a>
       <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="КОД">CODE</a>
@@ -33,7 +33,7 @@
         <h1><span data-ru="Почему этот ролик,">Why this one,</span><span class="grad" data-ru="а не похожий?">and not its twin?</span></h1>
         <p class="lede" data-ru="Два материала могут быть почти одинаковыми и всё равно разойтись очень далеко. Forkcast читает этот разрыв: какой вопрос каждый оставляет открытым, какое культурное напряжение задевает и три ветки, на которых он мог не дойти. Просмотры закрыты, пока чтение не записано.">Two pieces can be almost the same and still land far apart. Forkcast reads that gap: the question each one leaves open, the cultural tension it touches, and three branches where it could have failed to travel. The view count stays shut until that reading is written.</p>
         <div class="actions">
-          <a class="btn" href="articles/why-this-one.html" data-ru="Читать статьи">Read the essays</a>
+          <a class="btn" href="articles/index.html" data-ru="Читать статьи">Read the essays</a>
           <a class="btn ghost" href="method.html" data-ru="Смотреть метод">See the method</a>
           <a class="btn ghost" href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="Смотреть код">View the code</a>
         </div>
@@ -69,24 +69,37 @@
       <div class="wrap">
         <p class="section-kicker" data-ru="МЕТОД">THE METHOD</p>
         <h2 data-ru="Сначала врозь. Потом развилка. Потом сверка.">Apart first. Then the fork. Then the check.</h2>
-        <p class="lede" data-ru="Порядок закреплён. Узла «недели канала» нет. Каждый ролик описывают отдельно. Смысл и культуру читают до встречи пары. Выбор делают по путям провала, и только затем открывают число. Обычный разбор хука, структуры и темпа идёт рядом как сравнение, а не как вывод.">The order is fixed. There is no channel-week node. Each video is described on its own. Meaning and culture are read before the pair meets. The choice is made from the failure paths, and only then is the number opened. A plain hook, structure, and pace reading sits beside it as the comparison, not the conclusion.</p>
-        <div class="path" aria-hidden="true">
-          <b>P</b><i>→</i><b>S</b><i>→</i><b>M</b><i>→</i><b>D</b><i>→</i><b>F</b><i>→</i><b>H</b><i>→</i><b>E</b><i>→</i><b>R</b>
-        </div>
+        <p class="lede" data-ru="Порядок закреплён. Узла «недели канала» нет. Каждый ролик описывают отдельно. Смысл и культуру читают до встречи пары. Выбор делают по путям провала, и только затем открывают число.">The order is fixed. There is no channel-week node. Each video is described on its own. Meaning and culture are read before the pair meets. The choice is made from the failure paths, and only then is the number opened.</p>
         <figure class="graph-stage">
-          <div class="graph-scroll" tabindex="0">
-            <img src="img/graph.png" width="2800" height="1500" alt="Forkcast pair analysis graph without node C, in English">
-          </div>
+          <div class="graph-scroll" tabindex="0" data-graph></div>
           <div class="graph-actions">
             <button class="btn ghost" type="button" id="enlarge-graph" data-ru="Открыть схему крупно">Open the diagram larger</button>
+            <a class="btn ghost" href="method.html" data-ru="Письменный метод">The written method</a>
             <p data-ru="Схема на английском. На телефоне её можно листать внутри рамки.">The diagram is in English. On a phone, scroll inside the frame.</p>
           </div>
         </figure>
-        <p><a class="btn ghost" href="method.html" data-ru="Письменный метод">The written method</a></p>
+        <div class="explorer" id="step-explorer">
+          <p class="section-kicker" data-ru="ШАГИ ГРАФА">STEPS IN THE GRAPH</p>
+          <div class="step-rail" role="group" aria-label="Graph steps">
+            <button type="button" data-step="P" aria-pressed="true">P</button>
+            <button type="button" data-step="S" aria-pressed="false">S</button>
+            <button type="button" data-step="M" aria-pressed="false">M</button>
+            <button type="button" data-step="D" aria-pressed="false">D</button>
+            <button type="button" data-step="F" aria-pressed="false">F</button>
+            <button type="button" data-step="H" aria-pressed="false">H</button>
+            <button type="button" data-step="E" aria-pressed="false">E</button>
+            <button type="button" data-step="R" aria-pressed="false">R</button>
+          </div>
+          <p class="section-kicker" data-step-kicker>P · Describe</p>
+          <h3 data-step-title>Each video is described on its own</h3>
+          <p data-step-body>P1 and P2 see the input only. They do not see views, likes, or the other video’s later reading.</p>
+          <button class="whatif" type="button" data-whatif>Show the what-if path from M1</button>
+          <p class="fine" data-whatif-note hidden></p>
+        </div>
       </div>
     </section>
 
-    <section id="who" class="sheet">
+    <section id="who" class="band">
       <div class="wrap">
         <p class="section-kicker" data-ru="КОМУ ЭТО МОЖЕТ ПОМОЧЬ">WHO IT CAN HELP</p>
         <h2 data-ru="Тем, кто изучает, почему контент доходит">People studying why content travels</h2>
@@ -101,28 +114,41 @@
 
     <section id="future" class="horizon">
       <div class="wrap">
-        <div class="cinema-copy">
-          <p class="section-kicker" data-ru="БУДУЩИЕ НАПРАВЛЕНИЯ · ЭТОГО ЕЩЁ НЕТ">FUTURE DIRECTIONS · NOT BUILT YET</p>
-          <h2 data-ru="От одной пары к возможным мирам">From one pair toward possible worlds</h2>
-          <p class="lede" data-ru="Дальше исследование может пойти в сеть смыслов и в вопрос «а если бы?». Ничего из списка ниже ещё не сделано.">The research could later become a network of meanings, and a way to ask “what if?”. Nothing in the list below exists yet.</p>
-          <ul class="future-list">
-            <li><strong data-ru="ДАЛЬШЕ">NEXT</strong><p data-ru="Контент-команды: увидеть, какой смысл и какое культурное напряжение задевает материал.">Content teams: see which meaning and which cultural tension a piece touches.</p></li>
-            <li><strong data-ru="ПОТОМ">THEN</strong><p data-ru="Слой смысла поверх ленты: возможные причины и культурный контекст постов и роликов.">A layer of meaning over a feed: possible causes and cultural context for posts and videos.</p></li>
-            <li><strong data-ru="ПОЗЖЕ">LATER</strong><p data-ru="Культурный интеллект: как один сюжет читается в разных странах, для брендов, медиа и институций.">Cultural intelligence: how one story is read across countries, for brands, media, and institutions.</p></li>
-            <li><strong data-ru="ГОРИЗОНТ">HORIZON</strong><p data-ru="Сеть смыслов, людей, вещей и культурного опыта. Модель, которая сначала проходит по веткам, которых не было. Это направление, не готовая система.">A network of meanings, people, objects, and cultural experience. A model that walks the branches that never happened. A direction, not a finished system.</p></li>
-          </ul>
-        </div>
+        <p class="section-kicker" data-ru="ПОТЕНЦИАЛ · ПЛАН, НЕ РЕЗУЛЬТАТ">POTENTIAL · A PLAN, NOT A RESULT</p>
+        <h2 data-ru="От одной слепой пары к карте культурных напряжений">From one blind pair to a map of cultural tensions</h2>
+        <p class="lede" data-ru="Дальше Forkcast может читать не только разрыв между двумя роликами. Он может спрашивать, какую культурную боль задевает история и как одно напряжение читается в разных странах. Это траектория исследования. Ни один этап ниже не выдан за уже сделанный результат.">Forkcast could later read more than the gap between two videos. It could ask which cultural pain a story touches, and how one tension is read in different countries. This is a research trajectory. No stage below is presented as a finished result.</p>
+        <p class="why-grok" data-ru="Частный прототип уже устроен так, чтобы вызывать Grok. Публичная страница этого не делает. Grok здесь выбран для плана масштаба, потому что методу нужны длинные изолированные цепочки рассуждения, ветки «а если бы», чтение культурного контекста и много слепых пар, а не один пересказ поверхности. Слепых оценок на сотнях пар ещё не было.">The private prototype is already built to call Grok. This public page does not. Grok is the engine named for the scale-up because the method needs long isolated reasoning chains, counterfactual branches, a reading of cultural context, and many blind pairs, rather than one retelling of the surface. Blind evaluations across hundreds of pairs have not been run.</p>
+        <ol class="stages">
+          <li class="stage">
+            <em data-ru="ЭТАП 1 · ПЛАН / ТЕКУЩИЙ ПРОТОТИП">STAGE 1 · PLANNED / CURRENT PROTOTYPE</em>
+            <strong data-ru="Открытая лаборатория слепой пары">Open blind-pair lab</strong>
+            <p data-ru="Одна пара, просмотры закрыты, пока чтение не записано. Граф есть в репозитории. Слепой тест не посчитан, цифры точности нет.">One pair, with views sealed until the reading is written. The graph is in the repository. The blind test has not been scored, and there is no accuracy figure.</p>
+          </li>
+          <li class="stage">
+            <em data-ru="ЭТАП 2 · ПЛАН">STAGE 2 · PLANNED</em>
+            <strong data-ru="Мультикультурный бенчмарк с Grok">Multi-culture benchmark with Grok</strong>
+            <p data-ru="Слепые оценки на масштабе: сотни пар, больше одной страны и больше одного культурного контекста. Этого ещё не делали.">Blind evaluations at scale: hundreds of pairs, more than one country, and more than one cultural context. This has not been done.</p>
+          </li>
+          <li class="stage">
+            <em data-ru="ЭТАП 3 · ПОТЕНЦИАЛ">STAGE 3 · POTENTIAL</em>
+            <strong data-ru="Карта напряжений и возможных миров">A map of tensions and possible worlds</strong>
+            <p data-ru="Связанная сеть смыслов: люди, вещи и культурный опыт. Модель, которая мыслит связями и видит ролик так, как его видит человек, а не пересказывает признаки кадра. Это направление, не готовая система.">A connected web of meanings: people, objects, and cultural experience. A model that thinks in connections and sees a video the way a person does, rather than reciting features of the frame. A direction, not a finished system.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="essays">
+    <section id="essays" class="sheet">
       <div class="wrap">
         <p class="section-kicker" data-ru="СТАТЬИ · 18 ДЕКАБРЯ 2026">ESSAYS · 18 DECEMBER 2026</p>
         <h2 data-ru="Три текста, как они написаны">Three essays, as written</h2>
         <div class="essays">
-          <a class="essay-link" href="articles/why-this-one.html"><span>01</span><div><h3 data-ru="Почему этот стреляет">Why this one takes off</h3><p data-ru="Разрыв между почти одинаковыми роликами и почему доля лайков не доказывает качество.">The gap between near twins, and why a like rate does not prove quality.</p></div></a>
-          <a class="essay-link" href="articles/three-ways.html"><span>02</span><div><h3 data-ru="Три пути провала">Three ways it could have failed</h3><p data-ru="Как устроен разбор: смысл, культура и контрфакты, а не чеклист приёмов.">How the reading is built: meaning, culture, and counterfactuals, not a craft checklist.</p></div></a>
-          <a class="essay-link" href="articles/reasoning.html"><span>03</span><div><h3 data-ru="Рассуждение, которому можно верить">Reasoning you can trust</h3><p data-ru="Изоляция шагов, слепой тест и почему цепочка мыслей бывает бутафорией.">Isolated steps, the blind test, and why a chain of thought can be theater.</p></div></a>
+          <a class="essay-card" href="articles/why-this-one.html"><span>01</span><div><h3 data-ru="Почему этот стреляет">Why this one takes off</h3><p data-ru="Разрыв между почти одинаковыми роликами и почему доля лайков не доказывает качество.">The gap between near twins, and why a like rate does not prove quality.</p></div><b data-ru="Читать">Read</b></a>
+          <a class="essay-card" href="articles/three-ways.html"><span>02</span><div><h3 data-ru="Три пути провала">Three ways it could have failed</h3><p data-ru="Как устроен разбор: смысл, культура и контрфакты, а не чеклист приёмов.">How the reading is built: meaning, culture, and counterfactuals, not a craft checklist.</p></div><b data-ru="Читать">Read</b></a>
+          <a class="essay-card" href="articles/reasoning.html"><span>03</span><div><h3 data-ru="Рассуждение, которому можно верить">Reasoning you can trust</h3><p data-ru="Изоляция шагов, слепой тест и почему цепочка мыслей бывает бутафорией.">Isolated steps, the blind test, and why a chain of thought can be theater.</p></div><b data-ru="Читать">Read</b></a>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="articles/index.html" data-ru="Все статьи">All essays</a>
         </div>
       </div>
     </section>
@@ -133,7 +159,7 @@
         <h2 data-ru="Прочитайте тексты. Код открыт.">Read the essays. The code is open.</h2>
         <p class="lede" data-ru="Статьи хранят формулировки 18 декабря 2026 года. Репозиторий содержит граф без узла C. Эта публичная страница модель не запускает. Слепого теста ещё не было, цифры точности нет.">The essays keep their wording of 18 December 2026. The repository holds the graph, without node C. This public page does not run the model. The blind test has not been run, and there is no accuracy figure.</p>
         <div class="actions">
-          <a class="btn" href="articles/why-this-one.html" data-ru="Читать статьи">Read the essays</a>
+          <a class="btn" href="articles/index.html" data-ru="Читать статьи">Read the essays</a>
           <a class="btn ghost" href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="Смотреть код">View the code</a>
         </div>
         <footer>
@@ -147,10 +173,9 @@
     <div class="graph-actions">
       <button class="btn ghost" type="button" id="close-graph" data-ru="Закрыть">Close</button>
     </div>
-    <div class="graph-scroll">
-      <img src="img/graph.png" width="2800" height="1500" alt="">
-    </div>
+    <div class="graph-scroll" data-graph></div>
   </dialog>
-  <script src="js/site.js?v=20261218"></script>
+  <script src="js/site.js?v=20261219"></script>
+  <script src="js/graph.js?v=20261219"></script>
 </body>
 </html>

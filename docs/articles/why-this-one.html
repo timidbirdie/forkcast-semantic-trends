@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>why-this-one · Forkcast</title>
-  <link rel="stylesheet" href="../css/site.css?v=20261218">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@380;560&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261219">
   <script>try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='ru'||q==='en')?q:localStorage.getItem('forkcast-lang');if(l==='ru')document.documentElement.lang='ru';if(q==='ru'||q==='en')localStorage.setItem('forkcast-lang',q)}catch(e){}</script>
 </head>
-<body>
+<body class="article-page">
   <div class="wrap">
     <header class="nav">
       <a class="logo" href="../index.html">FORKCAST</a>
       <nav class="nav-links">
         <a href="../method.html" data-ru="МЕТОД">METHOD</a>
-        <a href="why-this-one.html" data-ru="СТАТЬИ">ARTICLES</a>
+        <a href="index.html" data-ru="СТАТЬИ">ARTICLES</a>
         <a href="../index.html#who" data-ru="КОМУ">WHO IT'S FOR</a>
         <a href="../index.html#future" data-ru="ДАЛЬШЕ">FUTURE</a>
         <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="КОД">CODE</a>
@@ -23,7 +25,8 @@
         <button class="lang" type="button" data-set-lang="ru">RU</button>
       </div>
     </header>
-    <article class="prose" data-swap="article-ru"><h1>Why Does This Video Take Off When a Similar One Doesn't?</h1>
+    <p class="article-pager"><a class="btn ghost" href="index.html" data-ru="Все статьи">All essays</a></p>
+    <article class="prose article-shell" data-swap="article-ru"><h1>Why Does This Video Take Off When a Similar One Doesn't?</h1>
 <p>Two short videos go up on the same channel two days apart. They share the same 3D-animation format, the same narrative engine, and the same premise: a farmer saves livestock from extreme weather by doing something that looks absurd, while a neighbor laughs and does the "sensible" thing. One video reaches 4,855,090 views; the other stops at 50,657. That is a 95.8× gap—and the usual answer, "the winner had a stronger hook," explains almost nothing, because on the level of craft both videos were built from the exact same blueprint.</p>
 <p>That gap brings us to the question at the heart of <strong>Forkcast</strong>: why does <em>this</em> piece of content take off while a near-identical one does not? And can we teach an AI model to see a video the way a human sees it—through meaning, audience behavioral traces, and cultural context?</p>
 <h2>When the Formula Cannot Explain a Nearly 100× Gap</h2>
@@ -85,9 +88,13 @@
 <p>Именно из этого вырос <strong>Forkcast</strong> — метод семантического анализа трендов, который учит модель мыслить через связи, а не пересказывать увиденное, и смотреть на контент глазами человека. Сейчас это метод рассуждения и план слепой проверки, а не готовый код или дообученная модель. Как устроено ядро этого метода — правило «трёх путей провала», модель мира и культурные смыслы, — рассказывает вторая статья.</p>
 <h2>Источники</h2>
 <ul><li>Канал Mildly Elsewhere на YouTube: https://www.youtube.com/@mildlyelsewhere</li><li>Пара A: «He Painted His Phone Number on Every Cow in a Hurricane» (https://www.youtube.com/shorts/Wdak3qXjY5A) и «She Put a Frozen Calf in Her Bathtub During a Blizzard» (https://www.youtube.com/shorts/2pae7WRHT-c) — публичные данные YouTube на 18.12.2026</li><li>Пара B: «He Cut Every Leaf Off His Banana Farm Before a Cyclone» (https://www.youtube.com/shorts/eJB9DkWyZ48) и «He Tore Out His New Fence as a Wildfire Came Over the Ridge» (https://www.youtube.com/shorts/LxGnfErVJb4)</li><li>Пара C: «He Plugged His Drain in the Middle of a Flood» (https://www.youtube.com/shorts/OCquAzFlnMk) и «Why He Put His House on Blocks During a Landslide» (https://www.youtube.com/shorts/f6VFK0m5yhU)</li><li>Дэвид Юм, «Исследование о человеческом познании», раздел VII: https://fil.wikireading.ru/28951</li><li>Fischhoff B. Hindsight ≠ foresight: the effect of outcome knowledge on judgment under uncertainty, 1975: https://doi.org/10.1037/0096-1523.1.3.288</li><li>Знание задним числом: https://ru.wikipedia.org/wiki/Знание_задним_числом</li><li>Narrative fallacy: https://en.wikipedia.org/wiki/Narrative_fallacy</li><li>Salganik M. J., Dodds P. S., Watts D. J. Experimental Study of Inequality and Unpredictability in an Artificial Cultural Market, 2006: https://pubmed.ncbi.nlm.nih.gov/16469928/</li><li>Pearl J. The Three Layer Causal Hierarchy: https://causality.cs.ucla.edu/blog/index.php/2016/07/09/the-three-layer-causal-hierarchy/</li><li>Эпистемология: https://ru.wikipedia.org/wiki/Эпистемология</li></ul></template>
-    <p><a href="why-this-one.html">1</a> · <a href="three-ways.html">2</a> · <a href="reasoning.html">3</a></p>
+    <nav class="article-pager" aria-label="Essay navigation">
+      <a class="btn ghost" href="index.html" data-ru="Все статьи">All essays</a>
+      
+      <a class="btn ghost" href="three-ways.html" data-ru="Дальше: Три пути провала">Next: Three ways it could have failed</a>
+    </nav>
     <footer><span>Text: CC BY 4.0 · Anastasia, 2026</span></footer>
   </div>
-  <script src="../js/site.js?v=20261218"></script>
+  <script src="../js/site.js?v=20261219"></script>
 </body>
 </html>

@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>three-ways · Forkcast</title>
-  <link rel="stylesheet" href="../css/site.css?v=20261218">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@380;560&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261219">
   <script>try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='ru'||q==='en')?q:localStorage.getItem('forkcast-lang');if(l==='ru')document.documentElement.lang='ru';if(q==='ru'||q==='en')localStorage.setItem('forkcast-lang',q)}catch(e){}</script>
 </head>
-<body>
+<body class="article-page">
   <div class="wrap">
     <header class="nav">
       <a class="logo" href="../index.html">FORKCAST</a>
       <nav class="nav-links">
         <a href="../method.html" data-ru="МЕТОД">METHOD</a>
-        <a href="why-this-one.html" data-ru="СТАТЬИ">ARTICLES</a>
+        <a href="index.html" data-ru="СТАТЬИ">ARTICLES</a>
         <a href="../index.html#who" data-ru="КОМУ">WHO IT'S FOR</a>
         <a href="../index.html#future" data-ru="ДАЛЬШЕ">FUTURE</a>
         <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="КОД">CODE</a>
@@ -23,7 +25,8 @@
         <button class="lang" type="button" data-set-lang="ru">RU</button>
       </div>
     </header>
-    <article class="prose" data-swap="article-ru"><h1>Three Ways It Could Have Failed: How Semantic Trend Analysis Works</h1>
+    <p class="article-pager"><a class="btn ghost" href="index.html" data-ru="Все статьи">All essays</a></p>
+    <article class="prose article-shell" data-swap="article-ru"><h1>Three Ways It Could Have Failed: How Semantic Trend Analysis Works</h1>
 <p>Ask any large language model why a short video reached millions of views and within three seconds you will get polished prose: "strong visual hook," "tight pacing," "satisfying payoff." The trouble is that the same model will write nearly identical praise for a sibling video on the same channel that stalled at fifty thousand views. It is not reasoning about causes—it is retelling the visible surface and fitting it to an outcome it already knows.</p>
 <p>To break that habit, <strong>Forkcast</strong> rests on a single rule:</p>
 <blockquote>Before answering why a video took off, list three ways it could have failed and why those branches didn't happen.</blockquote>
@@ -104,9 +107,13 @@
 <p>Но одного красивого промпта мало. Языковая модель легко может притвориться, что прошла все шаги, а на самом деле угадать ответ с первой строки и дописать «три пути провала» для вида. Как заставить рассуждение модели быть по-настоящему честным и проверяемым — рассказывает третья статья.</p>
 <h2>Источники</h2>
 <ul><li>Правило метода Forkcast: «Before answering why a video took off, list three ways it could have failed and why those branches didn't happen»</li><li>Канал Mildly Elsewhere: https://www.youtube.com/@mildlyelsewhere</li><li>Пара A: https://www.youtube.com/shorts/Wdak3qXjY5A и https://www.youtube.com/shorts/2pae7WRHT-c</li><li>Stanford Encyclopedia of Philosophy, Counterfactual Theories of Causation: https://plato.stanford.edu/entries/causation-counterfactual/</li><li>Контрфактуал: https://ru.wikipedia.org/wiki/Контрфактуал</li><li>Stanford Encyclopedia of Philosophy, Nelson Goodman: https://plato.stanford.edu/entries/goodman/</li><li>Pearl J. The Three Layer Causal Hierarchy: https://causality.cs.ucla.edu/blog/index.php/2016/07/09/the-three-layer-causal-hierarchy/</li><li>Lord C. G., Lepper M. R., Preston E. Considering the opposite: A corrective strategy for social judgment, 1984: https://doi.org/10.1037/0022-3514.47.6.1231</li><li>Klein G. Performing a Project Premortem, Harvard Business Review, 2007: https://hbr.org/2007/09/performing-a-project-premortem</li><li>Ризома: https://ru.wikipedia.org/wiki/Ризома</li><li>Акторно-сетевая теория: https://ru.wikipedia.org/wiki/Акторно-сетевая_теория</li><li>Lake B. M., Ullman T. D., Tenenbaum J. B., Gershman S. J. Building Machines That Learn and Think Like People, 2017: https://arxiv.org/abs/1604.00289</li></ul></template>
-    <p><a href="why-this-one.html">1</a> · <a href="three-ways.html">2</a> · <a href="reasoning.html">3</a></p>
+    <nav class="article-pager" aria-label="Essay navigation">
+      <a class="btn ghost" href="index.html" data-ru="Все статьи">All essays</a>
+      <a class="btn ghost" href="why-this-one.html" data-ru="Назад: Почему этот стреляет">Previous: Why this one takes off</a>
+      <a class="btn ghost" href="reasoning.html" data-ru="Дальше: Рассуждение, которому можно верить">Next: Reasoning you can trust</a>
+    </nav>
     <footer><span>Text: CC BY 4.0 · Anastasia, 2026</span></footer>
   </div>
-  <script src="../js/site.js?v=20261218"></script>
+  <script src="../js/site.js?v=20261219"></script>
 </body>
 </html>

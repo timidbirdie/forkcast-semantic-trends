@@ -4,16 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>reasoning · Forkcast</title>
-  <link rel="stylesheet" href="../css/site.css?v=20261218">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@380;560&display=swap">
+  <link rel="stylesheet" href="../css/site.css?v=20261219">
   <script>try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='ru'||q==='en')?q:localStorage.getItem('forkcast-lang');if(l==='ru')document.documentElement.lang='ru';if(q==='ru'||q==='en')localStorage.setItem('forkcast-lang',q)}catch(e){}</script>
 </head>
-<body>
+<body class="article-page">
   <div class="wrap">
     <header class="nav">
       <a class="logo" href="../index.html">FORKCAST</a>
       <nav class="nav-links">
         <a href="../method.html" data-ru="МЕТОД">METHOD</a>
-        <a href="why-this-one.html" data-ru="СТАТЬИ">ARTICLES</a>
+        <a href="index.html" data-ru="СТАТЬИ">ARTICLES</a>
         <a href="../index.html#who" data-ru="КОМУ">WHO IT'S FOR</a>
         <a href="../index.html#future" data-ru="ДАЛЬШЕ">FUTURE</a>
         <a href="https://github.com/timidbirdie/forkcast-semantic-trends" data-ru="КОД">CODE</a>
@@ -23,7 +25,8 @@
         <button class="lang" type="button" data-set-lang="ru">RU</button>
       </div>
     </header>
-    <article class="prose" data-swap="article-ru"><h1>Reasoning You Can Trust: A Graph of Connections, CausalCoT, and the Blind Test</h1>
+    <p class="article-pager"><a class="btn ghost" href="index.html" data-ru="Все статьи">All essays</a></p>
+    <article class="prose article-shell" data-swap="article-ru"><h1>Reasoning You Can Trust: A Graph of Connections, CausalCoT, and the Blind Test</h1>
 <p>Large language models have an awkward talent: they imitate reasoning effortlessly. Ask a model to compare two videos step by step—meaning, cultural context, and "three ways it could have failed"—and it will hand back a crisp, persuasive report. Yet how do you know those intermediate steps actually drove its conclusion, rather than serving as stage dressing written on top of an instant guess?</p>
 <p>That question goes straight to the core of <strong>Forkcast</strong>. If the goal is to teach AI to think through connections instead of retelling surfaces, we need a way to verify that its reasoning truly runs through a world model rather than backward rationalization.</p>
 <h2>Attention Leakage: When a Chain of Thought Is Just Theater</h2>
@@ -85,9 +88,13 @@
 <p>Но сам сдвиг уже понятен. Перестать спрашивать у машины «почему это красиво сработало» задним числом — и научить её видеть дерево неслучившихся веток, культурные связи и цену каждого допущения.</p>
 <h2>Источники</h2>
 <ul><li>Dominici G., McMillan T., Barez F., Langheinrich M., Gjoreski M. Causal Chain of Thought: Mitigating Attention Leakage via Context Isolation, 2026: https://arxiv.org/abs/2610.31639</li><li>CounterBench: A Benchmark for Counterfactual Reasoning in Large Language Models, 2025: https://arxiv.org/abs/2502.11008</li><li>Brady Neal. 4 - Causal Models, Introduction to Causal Inference: https://www.youtube.com/watch?v=AuZu0L0PEgk</li><li>Канал Mildly Elsewhere (пара A): https://www.youtube.com/shorts/Wdak3qXjY5A и https://www.youtube.com/shorts/2pae7WRHT-c</li><li>Upworthy Research Archive: https://github.com/natematias/upworthy-archive</li><li>Upworthy Research Archive, описание данных: https://upworthy.natematias.com/about-the-archive.html</li><li>TikTok Creator and Video Engagement (200K): https://huggingface.co/datasets/lingbow/tiktok-video-engagement-200k</li><li>Lake B. M., Ullman T. D., Tenenbaum J. B., Gershman S. J. Building Machines That Learn and Think Like People, 2017: https://arxiv.org/abs/1604.00289</li></ul></template>
-    <p><a href="why-this-one.html">1</a> · <a href="three-ways.html">2</a> · <a href="reasoning.html">3</a></p>
+    <nav class="article-pager" aria-label="Essay navigation">
+      <a class="btn ghost" href="index.html" data-ru="Все статьи">All essays</a>
+      <a class="btn ghost" href="three-ways.html" data-ru="Назад: Три пути провала">Previous: Three ways it could have failed</a>
+      
+    </nav>
     <footer><span>Text: CC BY 4.0 · Anastasia, 2026</span></footer>
   </div>
-  <script src="../js/site.js?v=20261218"></script>
+  <script src="../js/site.js?v=20261219"></script>
 </body>
 </html>
