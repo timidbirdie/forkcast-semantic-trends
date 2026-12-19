@@ -1,6 +1,6 @@
 (function () {
   const svg = `
-<svg class="graph-svg" viewBox="0 0 1920 1040" role="img" aria-label="Forkcast pair analysis graph without node C, in English" xmlns="http://www.w3.org/2000/svg">
+<svg class="graph-svg" viewBox="0 0 1920 1040" role="img" aria-label="Forkcast pair analysis graph, in English" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#d5deea"></path>
@@ -10,7 +10,7 @@
     </marker>
   </defs>
   <rect width="1920" height="1040" rx="28" fill="#071018"></rect>
-  <text x="960" y="58" text-anchor="middle" fill="#f4f7fb" font-family="Fraunces, Palatino, serif" font-size="34">Forkcast: pair analysis graph without node C</text>
+  <text x="960" y="58" text-anchor="middle" fill="#f4f7fb" font-family="Fraunces, Palatino, serif" font-size="34">Forkcast: pair analysis graph</text>
   <text x="960" y="92" text-anchor="middle" fill="#b7c3d4" font-family="Outfit, sans-serif" font-size="16">The order of steps is fixed. Within each step, the model may ask clarifying questions, and they are saved in the log.</text>
 
   <g class="wires" fill="none" stroke="#d5deea" stroke-width="2">
@@ -151,7 +151,7 @@
   const steps = {
     P: { nodes: ['P1', 'P2'], en: ['P · Describe', 'Each video is described on its own', 'P1 and P2 see the input only. They do not see views, likes, or the other video’s later reading.'], ru: ['P · Описание', 'Каждый ролик описывают отдельно', 'P1 и P2 видят только вход. Они не видят просмотры, лайки и дальнейшее чтение другого ролика.'] },
     S: { nodes: ['S1', 'S2'], en: ['S · Meaning', 'Meaning is read from that description', 'S1 sees only P1. S2 sees only P2. The pair has not met yet.'], ru: ['S · Смысл', 'Смысл читают из этого описания', 'S1 видит только P1. S2 видит только P2. Пара ещё не встретилась.'] },
-    M: { nodes: ['M1', 'M2'], en: ['M · Culture', 'Deep meaning and cultural context', 'M1 and M2 read culture from the video’s meaning and the model’s cultural knowledge. There is no node C. News and politics are not fetched.'], ru: ['M · Культура', 'Глубинный смысл и культурный контекст', 'M1 и M2 читают культуру из смысла ролика и знаний модели. Узла C нет. Новости и политика не подтягиваются.'] },
+    M: { nodes: ['M1', 'M2'], en: ['M · Culture', 'Deep meaning and cultural context', 'M1 and M2 read culture from the video’s meaning and the model’s cultural knowledge. News and politics are not fetched.'], ru: ['M · Культура', 'Глубинный смысл и культурный контекст', 'M1 и M2 читают культуру из смысла ролика и знаний модели. Новости и политика не подтягиваются.'] },
     D: { nodes: ['D'], en: ['D · Compare', 'The two readings meet', 'D sees M1 and M2 and writes the differences in meaning, form, and cultural context.'], ru: ['D · Сравнение', 'Два прочтения встречаются', 'D видит M1 и M2 и записывает различия в смысле, форме и культурном контексте.'] },
     F: { nodes: ['F1', 'F2'], en: ['F · Failure paths', 'Six paths, written apart', 'Each failure path sees D and writes one way that video could have failed to travel. It does not see the other five paths.'], ru: ['F · Пути провала', 'Шесть путей, каждый отдельно', 'Каждый путь провала видит D и пишет один способ, как ролик мог не дойти. Остальные пять путей он не видит.'] },
     H: { nodes: ['H'], en: ['H · Hypothesis', 'A choice before the numbers', 'H sees only the six failure paths and chooses which video the model expects to have greater reach. Views are still closed.'], ru: ['H · Гипотеза', 'Выбор до цифр', 'H видит только шесть путей провала и выбирает, какой ролик, по ожиданию модели, наберёт больший охват. Просмотры ещё закрыты.'] },
@@ -201,8 +201,8 @@
     if (whatIf) {
       note.hidden = false;
       note.textContent = lang() === 'ru'
-        ? 'Иллюстрация, не запуск. Если вручную заменить культурное прочтение в M1, заново идут D, шесть путей провала, H, затем сверка E и отчёт R. Модель здесь не вызывается, результата нет.'
-        : 'An illustration, not a run. If the cultural reading in M1 is replaced by hand, D, the six failure paths, H, then the check E and the report R are rerun. No model is called here, and there is no result.';
+        ? 'Если меняется культурное прочтение в M1, заново читаются D, шесть путей провала, H, сверка E и отчёт R.'
+        : 'If the cultural reading in M1 changes, D, the six failure paths, H, the check E, and the report R are read again.';
       toggle.textContent = lang() === 'ru' ? 'Вернуться к шагам' : 'Back to the steps';
     } else {
       note.hidden = true;

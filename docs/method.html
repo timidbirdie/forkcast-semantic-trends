@@ -6,7 +6,7 @@
   <title>Method · Forkcast</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@380;560&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=20261219">
+  <link rel="stylesheet" href="css/site.css?v=20261219c">
   <script>try{var q=new URLSearchParams(location.search).get('lang');var l=(q==='ru'||q==='en')?q:localStorage.getItem('forkcast-lang');if(l==='ru')document.documentElement.lang='ru';if(q==='ru'||q==='en')localStorage.setItem('forkcast-lang',q)}catch(e){}</script>
 </head>
 <body class="method-page">
@@ -26,11 +26,11 @@
       </div>
     </header>
     <article class="prose article-shell">
-      <p class="kicker" data-ru="СОГЛАСОВАННЫЙ ГРАФ · 18 ДЕКАБРЯ 2026">AGREED GRAPH · 18 DECEMBER 2026</p>
+      <p class="kicker" data-ru="ГРАФ РАЗБОРА">PAIR ANALYSIS GRAPH</p>
       <div data-swap="method-ru">
         <h1>How a pair is read</h1>
         <p>The order of steps is fixed. Inside a step the model may ask its own clarifying questions. Those questions are saved in the log. Each step receives only the outputs it depends on. That isolation follows the idea of CausalCoT: it is about the procedure of reasoning, not about causes in the world.</p>
-        <p>Node C, the context of the moment and the channel week, is not part of this graph. Cultural context is read inside M1 and M2 from the video's meaning and the model's cultural knowledge. News and politics are not fetched.</p>
+        <p>Cultural context is read inside M1 and M2 from the video's meaning and the model's cultural knowledge. News and politics are not fetched.</p>
         <pre>Input → P1 → S1 → M1 ┐
 Input → P2 → S2 → M2 ┴→ D
 D → F1.1 F1.2 F1.3 ┐
@@ -44,14 +44,14 @@ Input → T ⇢ R</pre>
       <template id="method-ru">
         <h1>Как читается пара</h1>
         <p>Порядок шагов закреплён. Внутри шага модель может задать свои уточняющие вопросы. Они сохраняются в журнале. Каждый шаг получает только то, от чего зависит. Эта изоляция следует идее CausalCoT: речь о порядке рассуждения, а не о причинах в мире.</p>
-        <p>Узла C, контекста момента и недели канала, в графе нет. Культурный контекст читается в M1 и M2 из смысла ролика и знаний модели о культуре. Новости и политика не подтягиваются.</p>
+        <p>Культурный контекст читается в M1 и M2 из смысла ролика и знаний модели о культуре. Новости и политика не подтягиваются.</p>
         <pre>Вход → P1 → S1 → M1 ┐
 Вход → P2 → S2 → M2 ┴→ D
 D → F1.1 F1.2 F1.3 ┐
 D → F2.1 F2.2 F2.3 ┴→ H → E → R
 P1, P2 → B → E
 Вход → T ⇢ R</pre>
-        <p>P описывает. S читает смысл. M читает глубинный смысл и культуру. D сравнивает. Каждый узел F пишет один контрфактический путь провала и не видит остальные. H видит только шесть путей и выбирает. B — обычный разбор хука, структуры и темпа. T — следы зрителей, режим решает, открыты ли комментарии. E открывает ключ с просмотрами. R — отчёт.</p>
+        <p>P описывает. S читает смысл. M читает глубинный смысл и культуру. D сравнивает. Каждый узел F пишет один контрфактический путь провала и не видит остальные. H видит только шесть путей и выбирает. B это обычный разбор хука, структуры и темпа. T хранит следы зрителей, и режим решает, открыты ли комментарии. E открывает ключ с просмотрами. R пишет отчёт.</p>
         <p>Строгий слепой режим, он же первый запуск, комментарии не открывает. Режим «следы после ответа» открывает их узлу T только после записи H. На слепых шагах веб-поиск модели не даётся.</p>
         <p>Вмешательство вручную заменяет культурное прочтение в M1 и заново запускает D, пути провала, H, а затем сверку и отчёт, потому что они зависят от H.</p>
       </template>
@@ -59,8 +59,7 @@ P1, P2 → B → E
     <figure class="graph-stage">
       <div class="graph-scroll" tabindex="0" data-graph></div>
       <div class="graph-actions">
-        <button class="btn ghost" type="button" id="enlarge-graph" data-ru="Открыть схему крупно">Open the diagram larger</button>
-        <p data-ru="Схема на английском и в русской версии страницы. На телефоне её можно листать внутри рамки.">The diagram stays in English on the Russian page too. On a phone, scroll inside the frame.</p>
+        <button class="btn ghost" type="button" id="enlarge-graph" data-ru="Открыть схему крупнее">Open full diagram</button>
       </div>
     </figure>
     <div class="explorer" id="step-explorer">
@@ -87,9 +86,9 @@ P1, P2 → B → E
       </div>
       <div class="graph-scroll" data-graph></div>
     </dialog>
-    <footer><a href="index.html">Forkcast</a><span>MIT · CC BY 4.0</span></footer>
+    <footer><a href="index.html">Forkcast</a><span data-ru="КОД: MIT · ТЕКСТЫ: CC BY 4.0">CODE: MIT · TEXTS: CC BY 4.0</span></footer>
   </div>
-  <script src="js/site.js?v=20261219"></script>
-  <script src="js/graph.js?v=20261219"></script>
+  <script src="js/site.js?v=20261219c"></script>
+  <script src="js/graph.js?v=20261219c"></script>
 </body>
 </html>
