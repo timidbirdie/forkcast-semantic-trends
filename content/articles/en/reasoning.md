@@ -37,7 +37,7 @@ CausalCoT does **not** replace semantic trend analysis—it serves as the scaffo
 
 ## How an Isolated Pair Breakdown Works in Forkcast
 
-Here is how a single pair flows through Forkcast (currently a reasoning architecture and evaluation protocol; the code is not yet written). Every node receives only its direct parents, and internet access is disabled throughout blind evaluation so no node can look up view counts:
+Here is how a single pair flows through Forkcast. Every node receives only its direct parents, and internet access is disabled throughout blind evaluation so no node can look up view counts:
 
 1. **Input:** two near-identical videos from the same creator, stripped of all numbers and randomly labeled "Video 1" and "Video 2."
 2. **Descriptions (P1, P2):** generated separately. Video 1's description never sees Video 2, preventing subtle tailoring.
@@ -65,7 +65,21 @@ Open datasets already make this testable at scale. The **Upworthy Research Archi
 
 ## Where the Project Stands
 
-It matters to state the status plainly. Right now, **Forkcast** is a reasoning method and a blind-evaluation plan—not finished software and not a fine-tuned model. The blind test has not been run yet, and the code is not yet built. Fine-tuning only makes sense later, once hundreds of verified pairs exist and the reasoning architecture itself has proven it outperforms surface summary.
+It matters to state the status plainly. **Forkcast** now has working code. The graph, the two blind modes, the intervention on the cultural reading in M1, and the public site are in the open repository. It is not a fine-tuned model. Fine-tuning only makes sense later, once hundreds of verified pairs exist and the reasoning architecture itself has proven it outperforms surface summary.
+
+On 19 December 2026, the first live blind run went through Grok 4.7 in strict blind mode. It compared two Zack D. Films shorts about why bees die after they sting. Forkcast's hypothesis chose the video with about 116 million views. The conventional breakdown of hook, structure, and pace chose the other video, with about 13 million views.
+
+This first test has clear limits:
+
+- It covers a single pair, so one correct choice does not show how often the method is right.
+- The model received only each video's title, channel, and up to four public preview frames. It did not see the moving video, hear the sound, or read a transcript.
+- The videos were published far apart, on 1 July 2023 and 26 January 2025. The more viewed video is also the older one, so the time it has been online may explain part of the gap.
+- The pair was presented in one order only. The evaluation plan calls for both orders, to rule out a preference for the first position.
+- The check step did not score this pair, because its view counts were not stored for the check. The result was compared with the view counts separately.
+- Viewer comments stayed closed in strict mode, so the cultural reading was not compared with how viewers responded.
+- The intervention that replaces the cultural reading in M1 was not run on this pair, so this run does not yet show whether the final choice depends on that step.
+
+The Grok grant would help me correct these limits. With it I plan to run the blind test on many pairs, including videos from different creators and different cultural contexts; present each pair in both orders; give the model fuller material from each video; score every result against the real view counts; and test interventions on intermediate steps. The larger aim is to connect meanings, cultural pains, and the cultural experience of different countries into one web of relations, so that a model learns to think through connections rather than retell surfaces, and to see videos as a person sees them.
 
 Still, the shift in mindset is already clear: stop asking machines to write flattering stories after the numbers are in, and teach them to see the branching tree of what could have failed, the cultural web behind the scene, and the real weight of every assumption.
 

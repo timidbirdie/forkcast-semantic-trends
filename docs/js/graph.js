@@ -1,6 +1,6 @@
 (function () {
   const svg = `
-<svg class="graph-svg" viewBox="0 0 1920 1040" role="img" aria-label="Forkcast pair analysis graph, in English" xmlns="http://www.w3.org/2000/svg">
+<svg class="graph-svg" viewBox="0 0 1920 1040" role="img" aria-label="Forkcast pair analysis graph" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#d5deea"></path>
@@ -149,14 +149,14 @@
 </svg>`;
 
   const steps = {
-    P: { nodes: ['P1', 'P2'], en: ['P · Describe', 'Each video is described on its own', 'P1 and P2 see the input only. They do not see views, likes, or the other video’s later reading.'], ru: ['P · Описание', 'Каждый ролик описывают отдельно', 'P1 и P2 видят только вход. Они не видят просмотры, лайки и дальнейшее чтение другого ролика.'] },
-    S: { nodes: ['S1', 'S2'], en: ['S · Meaning', 'Meaning is read from that description', 'S1 sees only P1. S2 sees only P2. The pair has not met yet.'], ru: ['S · Смысл', 'Смысл читают из этого описания', 'S1 видит только P1. S2 видит только P2. Пара ещё не встретилась.'] },
-    M: { nodes: ['M1', 'M2'], en: ['M · Culture', 'Deep meaning and cultural context', 'M1 and M2 read culture from the video’s meaning and the model’s cultural knowledge. News and politics are not fetched.'], ru: ['M · Культура', 'Глубинный смысл и культурный контекст', 'M1 и M2 читают культуру из смысла ролика и знаний модели. Новости и политика не подтягиваются.'] },
-    D: { nodes: ['D'], en: ['D · Compare', 'The two readings meet', 'D sees M1 and M2 and writes the differences in meaning, form, and cultural context.'], ru: ['D · Сравнение', 'Два прочтения встречаются', 'D видит M1 и M2 и записывает различия в смысле, форме и культурном контексте.'] },
-    F: { nodes: ['F1', 'F2'], en: ['F · Failure paths', 'Six paths, written apart', 'Each failure path sees D and writes one way that video could have failed to travel. It does not see the other five paths.'], ru: ['F · Пути провала', 'Шесть путей, каждый отдельно', 'Каждый путь провала видит D и пишет один способ, как ролик мог не дойти. Остальные пять путей он не видит.'] },
-    H: { nodes: ['H'], en: ['H · Hypothesis', 'A choice before the numbers', 'H sees only the six failure paths and chooses which video the model expects to have greater reach. Views are still closed.'], ru: ['H · Гипотеза', 'Выбор до цифр', 'H видит только шесть путей провала и выбирает, какой ролик, по ожиданию модели, наберёт больший охват. Просмотры ещё закрыты.'] },
-    E: { nodes: ['E'], en: ['E · Check', 'The answer key opens', 'E compares H and the plain reading B with the real views. This is the first step that sees the numbers.'], ru: ['E · Сверка', 'Ключ открывается', 'E сравнивает H и обычное прочтение B с настоящими просмотрами. Это первый шаг, который видит цифры.'] },
-    R: { nodes: ['R'], en: ['R · Report', 'The report and the log', 'R writes the report for the author and keeps the log. Comments from T reach R only as the mode allows, and in strict blind mode they do not reach H.'], ru: ['R · Отчёт', 'Отчёт и журнал', 'R пишет отчёт для автора и хранит журнал. Комментарии из T доходят до R только так, как разрешает режим, и в строгом слепом режиме они не доходят до H.'] },
+    P: { nodes: ['P1', 'P2'], copy: ['P · Describe', 'Each video is described on its own', 'P1 and P2 see the input only. They do not see views, likes, or the other video’s later reading.'] },
+    S: { nodes: ['S1', 'S2'], copy: ['S · Meaning', 'Meaning is read from that description', 'S1 sees only P1. S2 sees only P2. The pair has not met yet.'] },
+    M: { nodes: ['M1', 'M2'], copy: ['M · Culture', 'Deep meaning and cultural context', 'M1 and M2 read culture from the video’s meaning and the model’s cultural knowledge. News and politics are not fetched.'] },
+    D: { nodes: ['D'], copy: ['D · Compare', 'The two readings meet', 'D sees M1 and M2 and writes the differences in meaning, form, and cultural context.'] },
+    F: { nodes: ['F1', 'F2'], copy: ['F · Failure paths', 'Six paths, written apart', 'Each failure path sees D and writes one way that video could have failed to travel. It does not see the other five paths.'] },
+    H: { nodes: ['H'], copy: ['H · Hypothesis', 'A choice before the numbers', 'H sees only the six failure paths and chooses which video the model expects to have greater reach. Views are still closed.'] },
+    E: { nodes: ['E'], copy: ['E · Check', 'The answer key opens', 'E compares H and the plain reading B with the real views. This is the first step that sees the numbers.'] },
+    R: { nodes: ['R'], copy: ['R · Report', 'The report and the log', 'R writes the report for the author and keeps the log. Comments from T reach R only as the mode allows, and in strict blind mode they do not reach H.'] },
   };
 
   let mountCount = 0;
@@ -184,12 +184,8 @@
   let current = 'P';
   let whatIf = false;
 
-  function lang() {
-    return document.documentElement.lang === 'ru' ? 'ru' : 'en';
-  }
-
   function paint() {
-    const pack = steps[current][lang()];
+    const pack = steps[current].copy;
     explorer.querySelector('[data-step-kicker]').textContent = pack[0];
     explorer.querySelector('[data-step-title]').textContent = pack[1];
     explorer.querySelector('[data-step-body]').textContent = pack[2];
@@ -200,13 +196,11 @@
     const toggle = explorer.querySelector('[data-whatif]');
     if (whatIf) {
       note.hidden = false;
-      note.textContent = lang() === 'ru'
-        ? 'Если меняется культурное прочтение в M1, заново читаются D, шесть путей провала, H, сверка E и отчёт R.'
-        : 'If the cultural reading in M1 changes, D, the six failure paths, H, the check E, and the report R are read again.';
-      toggle.textContent = lang() === 'ru' ? 'Вернуться к шагам' : 'Back to the steps';
+      note.textContent = 'If the cultural reading in M1 changes, D, the six failure paths, H, the check E, and the report R are read again.';
+      toggle.textContent = 'Back to the steps';
     } else {
       note.hidden = true;
-      toggle.textContent = lang() === 'ru' ? 'Показать путь «а если» от M1' : 'Show the what-if path from M1';
+      toggle.textContent = 'Show the what-if path from M1';
     }
     const active = whatIf ? ['M1', 'D', 'F1', 'F2', 'H', 'E', 'R'] : steps[current].nodes;
     document.querySelectorAll('.graph-svg').forEach((diagram) => {
@@ -227,9 +221,6 @@
   explorer.querySelector('[data-whatif]').addEventListener('click', () => {
     whatIf = !whatIf;
     paint();
-  });
-  document.querySelectorAll('[data-set-lang]').forEach((button) => {
-    button.addEventListener('click', () => paint());
   });
   paint();
 })();

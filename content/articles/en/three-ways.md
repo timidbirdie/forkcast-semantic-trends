@@ -33,7 +33,7 @@ Semantic trend analysis in Forkcast unfolds in six linked stages:
 
 ## Walking Through a Real Pair: Hurricane Cows vs. Blizzard Calf
 
-To see how this feels in practice, consider Pair A from the English-language channel [Mildly Elsewhere](https://www.youtube.com/@mildlyelsewhere). This is an illustrative walkthrough of the method—the blind test itself has not yet been run, so every explanation below is a working hypothesis.
+To see how this feels in practice, consider Pair A from the English-language channel [Mildly Elsewhere](https://www.youtube.com/@mildlyelsewhere). This is an illustrative walkthrough of the method, so every explanation below is a working hypothesis.
 
 Both videos are 3D animations built on real agricultural extension advice, uploaded two days apart:
 

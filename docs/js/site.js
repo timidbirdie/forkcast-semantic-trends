@@ -1,81 +1,21 @@
 const copy = {
-  en: {
-    public: 'A live reading runs on a local server with your own xAI API key. This page on GitHub Pages does not run the model.',
-    restricted: 'This local server is ready. Enter the access token to start a reading. The Grok key stays on the server.',
-    missing: 'This server has no Grok key, so the reading cannot start.',
-    denied: 'The access token was not accepted.',
-    working: 'Reading the pair. This can take a few minutes.',
-    failed: 'The analysis stopped before a report was written.',
-    need: 'Add two YouTube links or two video files.',
-    rerun: 'Rerun from this reading',
-    replace: 'Replace the cultural reading in M1. This reruns D, the six failure paths, H, the check, and the report.',
-  },
-  ru: {
-    public: 'Живой разбор идёт на локальном сервере с вашим ключом xAI. Эта страница на GitHub Pages модель не запускает.',
-    restricted: 'Локальный сервер готов. Введите токен доступа, чтобы начать разбор. Ключ Grok остаётся на сервере.',
-    missing: 'На этом сервере нет ключа Grok, поэтому разбор не может начаться.',
-    denied: 'Токен доступа не принят.',
-    working: 'Идёт разбор пары. Это может занять несколько минут.',
-    failed: 'Разбор остановился до того, как был написан отчёт.',
-    need: 'Нужны две ссылки YouTube или два видеофайла.',
-    rerun: 'Пересчитать от этого прочтения',
-    replace: 'Замените культурное прочтение в M1. Заново пойдут D, шесть путей провала, H, сверка и отчёт.',
-  },
+  public: 'A live reading runs on a local server with your own xAI API key. This page on GitHub Pages does not run the model.',
+  restricted: 'This local server is ready. Enter the access token to start a reading. The Grok key stays on the server.',
+  missing: 'This server has no Grok key, so the reading cannot start.',
+  denied: 'The access token was not accepted.',
+  working: 'Reading the pair. This can take a few minutes.',
+  failed: 'The analysis stopped before a report was written.',
+  need: 'Add two YouTube links or two video files.',
+  rerun: 'Rerun from this reading',
+  replace: 'Replace the cultural reading in M1. This reruns D, the six failure paths, H, the check, and the report.',
 };
 
-function lang() {
-  return document.documentElement.lang === 'ru' ? 'ru' : 'en';
-}
-
-const blockOriginals = new WeakMap();
-let languageCaptured = false;
-
-function applyLanguage() {
-  const current = lang();
-  if (!languageCaptured) {
-    document.querySelectorAll('[data-swap]').forEach((node) => blockOriginals.set(node, node.innerHTML));
-    document.querySelectorAll('[data-ru]').forEach((el) => {
-      if (!el.closest('template') && !el.hasAttribute('data-en')) el.setAttribute('data-en', el.textContent);
-    });
-    languageCaptured = true;
-  }
-  document.querySelectorAll('[data-ru]').forEach((el) => {
-    if (el.closest('template')) return;
-    const value = el.getAttribute(current === 'ru' ? 'data-ru' : 'data-en');
-    if (value != null) el.textContent = value;
-  });
-  document.querySelectorAll('[data-swap]').forEach((node) => {
-    const ru = document.getElementById(node.getAttribute('data-swap'));
-    node.innerHTML = current === 'ru' && ru ? ru.innerHTML : blockOriginals.get(node);
-  });
-  document.querySelectorAll('[data-set-lang]').forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.getAttribute('data-set-lang') === current));
-  });
-}
-
 function paintStatic() {
-  applyLanguage();
-  const current = lang();
-  document.querySelectorAll('[data-ph-en]').forEach((input) => {
-    input.placeholder = input.getAttribute(current === 'ru' ? 'data-ph-ru' : 'data-ph-en') || '';
-  });
-  document.querySelectorAll('[data-label-en]').forEach((input) => {
-    input.setAttribute('aria-label', input.getAttribute(current === 'ru' ? 'data-label-ru' : 'data-label-en') || '');
-  });
   const status = document.querySelector('#status');
-  if (status && status.dataset.kind && copy[current][status.dataset.kind]) {
-    status.textContent = copy[current][status.dataset.kind];
+  if (status && status.dataset.kind && copy[status.dataset.kind]) {
+    status.textContent = copy[status.dataset.kind];
   }
 }
-
-document.querySelectorAll('[data-set-lang]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const next = button.getAttribute('data-set-lang');
-    document.documentElement.lang = next;
-    try { localStorage.setItem('forkcast-lang', next); } catch (error) {}
-    paintStatic();
-  });
-});
 
 paintStatic();
 
@@ -112,7 +52,7 @@ if (form) {
   function setStatus(kind, className) {
     status.dataset.kind = kind;
     status.className = className || 'banner';
-    status.textContent = copy[lang()][kind];
+    status.textContent = copy[kind];
   }
 
   fetch('/api/health').then((response) => (response.ok ? response.json() : null)).then((data) => {
@@ -139,7 +79,7 @@ if (form) {
       const response = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Forkcast-Access': form.token.value.trim() },
-        body: JSON.stringify({ links, uploads, locale: lang(), mode: 'strict' }),
+        body: JSON.stringify({ links, uploads, locale: 'en', mode: 'strict' }),
       });
       if (response.status === 401) return setStatus('denied');
       if (response.status === 503) return setStatus('missing');
@@ -167,7 +107,7 @@ if (form) {
       headers: { 'Content-Type': 'application/json', 'X-Forkcast-Access': form.token.value.trim() },
       body: JSON.stringify({
         links,
-        locale: lang(),
+        locale: 'en',
         mode: 'traces-after',
         comments: document.querySelector('#comments').value,
       }),
@@ -185,7 +125,7 @@ if (form) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Forkcast-Access': form.token.value.trim() },
       body: JSON.stringify({
-        locale: lang(),
+        locale: 'en',
         mode: 'strict',
         cards: last.result.cards,
         ids: last.result.ids,
@@ -242,7 +182,7 @@ function renderResult(root, ready, result) {
   addBlock(root, 'Check', journal.E?.score ? JSON.stringify(journal.E.score) : 'Key not opened', journal.E?.answer || '');
   addBlock(root, 'Report', '', journal.R?.answer || '');
   const label = document.createElement('p');
-  label.textContent = copy[lang()].replace;
+  label.textContent = copy.replace;
   const area = document.createElement('textarea');
   area.id = 'm1';
   area.rows = 6;
@@ -251,7 +191,7 @@ function renderResult(root, ready, result) {
   button.type = 'button';
   button.className = 'btn';
   button.id = 'intervene';
-  button.textContent = copy[lang()].rerun;
+  button.textContent = copy.rerun;
   root.append(label, area, button);
 }
 

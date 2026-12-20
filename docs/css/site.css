@@ -61,17 +61,6 @@ body.home .nav {
   text-decoration: none;
 }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: white; }
-.langs { display: flex; gap: 6px; }
-.lang {
-  border: 1px solid rgba(245, 247, 251, 0.28);
-  background: rgba(5, 6, 10, 0.35);
-  color: white;
-  border-radius: 999px;
-  padding: 6px 11px;
-  font: inherit;
-  cursor: pointer;
-}
-.lang[aria-pressed="true"] { border-color: var(--teal); color: var(--teal); }
 .hero-screen, .cinema, .horizon {
   position: relative;
   isolation: isolate;
@@ -413,8 +402,7 @@ figcaption { overflow-wrap: anywhere; }
 @media (max-width: 860px) {
   .names, .stages, .ledger li, .essay-card, .pair, .form-row, .form-row:has(button) { grid-template-columns: 1fr; }
   .logo { order: 1; }
-  .langs { order: 2; }
-  .nav-links { order: 3; flex-basis: 100%; margin-left: 0; }
+  .nav-links { order: 2; flex-basis: 100%; margin-left: 0; }
   h1 { font-size: clamp(44px, 13vw, 68px); }
   .hero-screen { align-items: flex-start; padding-top: 148px; }
   .essay-card b { display: none; }

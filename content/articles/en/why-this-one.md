@@ -58,7 +58,7 @@ A pair of near-identical videos from the same creator acts as a filter. Everythi
 
 Beneath that lies a classic question of **epistemology**, the theory of knowledge ([Epistemology, SEP](https://plato.stanford.edu/entries/epistemology/)). Epistemology asks not merely "what sounds true?" but "how do we know it?" and "how do we tell genuine knowledge apart from a convincing backward story?" For trend analysis, that sets a demanding standard: an explanation earns its keep only when it helps reason about videos *before* the view counts are revealed.
 
-That is the starting point of **Forkcast**—a semantic trend-analysis method designed to teach AI to think through connections rather than retell surfaces, and to see videos the way humans do. Right now, Forkcast is a reasoning method and a blind-evaluation plan, not finished software or a fine-tuned model. The second article opens the engine room: the "three ways it could have failed" rule, counterfactual world models, and cultural meaning.
+That is the starting point of **Forkcast**—a semantic trend-analysis method designed to teach AI to think through connections rather than retell surfaces, and to see videos the way humans do. Forkcast now has working code for this reading. It is not a validated model, and no accuracy figure is claimed. The second article opens the engine room: the "three ways it could have failed" rule, counterfactual world models, and cultural meaning.
 
 ## Sources
 

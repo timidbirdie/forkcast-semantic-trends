@@ -2,14 +2,14 @@
 
 Forkcast is a blind reading of two near videos: why one may travel farther than the other. The reading goes through meaning, cultural context, counterfactual failure paths, and a check against views that stays sealed until the end.
 
-The method is not a validated model. No accuracy figure is claimed. The blind test is planned.
+The method is not a validated model. No accuracy figure is claimed.
 
 ## What is in this repository
 
 - `src/` runs the agreed graph with context isolation and a step log.
 - `server.js` serves the site and the live-analysis API.
 - `docs/` is the public website.
-- `content/articles/` holds the essays in English and Russian. Code is MIT. Essay text is CC BY 4.0, Anastasia, 2026.
+- `content/articles/` holds the essays. Code is MIT. Essay text is CC BY 4.0, Anastasia, 2026.
 
 ## Public site and live analysis
 
@@ -61,4 +61,17 @@ Texts, including the three essays: [CC BY 4.0](https://creativecommons.org/licen
 
 ## Status
 
-18 December 2026: the graph, the two blind modes, the intervention on M1, and this site are in the repository. The blind test has not been run.
+The graph, the two blind modes, the intervention on the cultural reading in M1, and this site are in the repository.
+
+On 19 December 2026 the first live blind run used grok-4.7 in strict blind mode. It compared two Zack D. Films YouTube Shorts:
+
+- Video 1: https://www.youtube.com/shorts/ukYLHNo0_mM, "Why Bees Die After They Sting You 😳 (ouch)", 116,088,032 views, published 1 July 2023.
+- Video 2: https://www.youtube.com/shorts/H37JFn5z9iY, "Why Bees Die After They Sting You 😳", 13,189,901 views, published 26 January 2025.
+
+The model received only the title and channel, and up to 4 public preview frames per video. The moving image, audio, transcript, view counts, likes, and comments were not sent.
+
+Forkcast hypothesis H chose Video 1, the video with more views. Its reasoning: the first video's lesson can be read from the picture and is understandable to different audiences, while the second video's claim is only asserted on still frames. Baseline B, a conventional breakdown of hook, structure, and pace, chose Video 2.
+
+Viewer comments stayed closed. The check step did not score this pair, because the view counts for these videos were not stored for the check. The pair was run in one order only. The intervention that replaces the cultural reading in M1 was not performed in this run.
+
+The public GitHub Pages site does not run live analysis.
